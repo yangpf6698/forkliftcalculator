@@ -1,6 +1,6 @@
 {
   "name": "forklift-calculator-1",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "叉车计算综合程序",
   "main": "src/main.js",
   "scripts": {

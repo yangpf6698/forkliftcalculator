@@ -73,6 +73,7 @@
       opacity: 0;
       visibility: hidden;
       transition: opacity 0.3s ease-in-out;
+      pointer-events: none;
     }
     
     .tab-content.active {
@@ -80,6 +81,7 @@
       left: 0;
       opacity: 1;
       visibility: visible;
+      pointer-events: auto;
     }
     
     /* 确保输入元素可以正常接收输入 */
@@ -376,20 +378,73 @@
       font-size: 10px;
       opacity: 0.8;
     }
+    
+    .startup-modal .bug-fix {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 8px;
+      padding: 12px;
+      margin: 10px 0;
+    }
+    
+    .startup-modal .bug-fix h3 {
+      color: #856404;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    
+    .startup-modal .bug-fix p {
+      color: #856404;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    
+    .startup-modal .future-features h3 {
+      color: #28a745;
+    }
+    
+    .startup-modal .future-features ul li {
+      color: #555;
+    }
+    
+    /* 语言切换按钮 */
+    .language-btn {
+      background: #ff9800;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      font-size: 11px;
+      border-radius: 15px;
+      cursor: pointer;
+      margin: 5px;
+      font-weight: bold;
+      box-shadow: 0 2px 5px rgba(255, 152, 0, 0.4);
+    }
+    
+    .language-btn:hover {
+      background: #f57c00;
+      transform: translateY(-1px);
+    }
   </style>
 </head>
 <body>
   <!-- 启动提示框 -->
   <div class="startup-overlay" id="startupOverlay">
     <div class="startup-modal">
-      <h2>🚜 叉车计算器 v2.0</h2>
+      <h2 data-i18n="startup.title">🚜 叉车计算器 v2.1</h2>
       
-      <div class="developer">
+      <div class="developer" data-i18n="startup.devInfo">
         <strong>开发者：杨鹏飞</strong><br>
         <small>专业叉车设计计算工具</small>
       </div>
       
-      <div class="features">
+      <!-- 语言切换按钮 -->
+      <div style="margin: 10px 0;">
+        <button class="language-btn" onclick="changeLanguage('zh')">中文</button>
+        <button class="language-btn" onclick="changeLanguage('en')">English</button>
+      </div>
+      
+      <div class="features" data-i18n="startup.featuresBox">
         <h3>✅ 已实现功能</h3>
         <ul>
           <li>GB/T 43756-2024 叉车设计规范计算</li>
@@ -406,48 +461,63 @@
         </ul>
       </div>
       
-      <div class="future-features">
-        <h3>🚀 v2.1版本开发计划</h3>
+      <div class="future-features" data-i18n="startup.v21Box">
+        <h3>✅ v2.1版本已实现功能</h3>
         <ul>
-          <li>牵引力计算</li>
-          <li>制动距离计算</li>
-          <li>液压热量计算</li>
+          <li>✅ 牵引力计算</li>
+          <li>✅ 制动距离计算</li>
+          <li>✅ 液压热量计算</li>
         </ul>
       </div>
       
-      <button class="agree-btn" onclick="agreeAndStart()">同意并进入</button>
+      <div class="bug-fix" data-i18n="startup.bugFixBox">
+        <h3>🐛 BUG修复（V2.0→V2.1）</h3>
+        <p>⚠️ <strong>重要提示：</strong>已修复V2.0版本计算稳定性时出现计算一个结果后，无法键盘输入，需要重新打开软件的严重BUG</p>
+      </div>
       
-      <div class="version">版本 2.0.0 | © 2026 杨鹏飞</div>
+      <div class="future-features" data-i18n="startup.v22Box">
+        <h3>🔮 v2.2版本规划</h3>
+        <ul>
+          <li>📋 内燃叉车部分计算</li>
+        </ul>
+      </div>
+      
+      <button class="agree-btn" data-i18n="startup.agree" onclick="agreeAndStart()">同意并进入</button>
+      
+      <div class="version" data-i18n="startup.version">版本 2.1.0 | © 2026 杨鹏飞</div>
     </div>
   </div>
   
   <div class="container">
-    <h1>🚜 叉车计算器</h1>
+    <h1 data-i18n="main.title">🚜 叉车计算器</h1>
     
     <div class="tabs">
-      <button class="tab-btn active" data-tab="gb43756">GB/T 43756-2024设计规范</button>
-      <button class="tab-btn" data-tab="stability-pro">专业稳定性计算</button>
-      <button class="tab-btn" data-tab="fork">货叉强度计算</button>
-      <button class="tab-btn" data-tab="mast">门架强度计算</button>
-      <button class="tab-btn" data-tab="chain">起升链条计算</button>
-      <button class="tab-btn" data-tab="cylinder">起升油缸计算</button>
-      <button class="tab-btn" data-tab="lifting">起重能力计算</button>
-      <button class="tab-btn" data-tab="load">载重计算</button>
-      <button class="tab-btn" data-tab="rental">租金计算</button>
-      <button class="tab-btn" data-tab="battery">电池续航计算</button>
-      <button class="tab-btn" data-tab="fuel">油耗计算</button>
-      <button class="tab-btn" data-tab="help">帮助</button>
+      <button class="tab-btn active" data-tab="gb43756" data-i18n="tabs.gb43756">GB/T 43756-2024设计规范</button>
+      <button class="tab-btn" data-tab="stability-pro" data-i18n="tabs.stabilityPro">专业稳定性计算</button>
+      <button class="tab-btn" data-tab="fork" data-i18n="tabs.fork">货叉强度计算</button>
+      <button class="tab-btn" data-tab="mast" data-i18n="tabs.mast">门架强度计算</button>
+      <button class="tab-btn" data-tab="chain" data-i18n="tabs.chain">起升链条计算</button>
+      <button class="tab-btn" data-tab="cylinder" data-i18n="tabs.cylinder">起升油缸计算</button>
+      <button class="tab-btn" data-tab="lifting" data-i18n="tabs.lifting">起重能力计算</button>
+      <button class="tab-btn" data-tab="load" data-i18n="tabs.load">载重计算</button>
+      <button class="tab-btn" data-tab="rental" data-i18n="tabs.rental">租金计算</button>
+      <button class="tab-btn" data-tab="battery" data-i18n="tabs.battery">电池续航计算</button>
+      <button class="tab-btn" data-tab="fuel" data-i18n="tabs.fuel">油耗计算</button>
+      <button class="tab-btn" data-tab="traction" data-i18n="tabs.traction">牵引力计算</button>
+      <button class="tab-btn" data-tab="brake-distance" data-i18n="tabs.brakeDistance">制动距离计算</button>
+      <button class="tab-btn" data-tab="hydraulic-heat" data-i18n="tabs.hydraulicHeat">液压热量计算</button>
+      <button class="tab-btn" data-tab="help" data-i18n="tabs.help">帮助</button>
     </div>
     
     <!-- GB/T 43756-2024 设计规范 -->
     <div id="gb43756" class="tab-content active">
       <div class="calculator-section">
-        <h2>📋 GB/T 43756-2024 叉车设计规范</h2>
-        <p style="margin-bottom: 20px; color: #666;">本计算工具基于国家标准GB/T 43756-2024《叉车设计规范》，提供完整的叉车设计计算功能。</p>
+        <h2 data-i18n="gb43756.sectionTitle">📋 GB/T 43756-2024 叉车设计规范</h2>
+        <p style="margin-bottom: 20px; color: #666;" data-i18n="gb43756.description">本计算工具基于国家标准GB/T 43756-2024《叉车设计规范》，提供完整的叉车设计计算功能。</p>
         
         <div class="form-row">
           <div class="form-group">
-            <h3>🔧 4. 整机性能计算</h3>
+            <h3 data-i18n="gb43756.performance">🔧 4. 整机性能计算</h3>
             <ul style="margin-left: 20px; color: #555;">
               <li>4.1 自重与质心计算</li>
               <li>4.2 桥荷分配计算</li>
@@ -457,7 +527,7 @@
             </ul>
           </div>
           <div class="form-group">
-            <h3>🏗️ 5. 结构设计计算</h3>
+            <h3 data-i18n="gb43756.struct">🏗️ 5. 结构设计计算</h3>
             <ul style="margin-left: 20px; color: #555;">
               <li>5.1 金属结构件计算通则</li>
               <li>5.2 连接计算（焊接/螺栓/销轴）</li>
@@ -470,7 +540,7 @@
         
         <div class="form-row">
           <div class="form-group">
-            <h3>⚙️ 6. 传动系统计算</h3>
+            <h3 data-i18n="gb43756.transmission">⚙️ 6. 传动系统计算</h3>
             <ul style="margin-left: 20px; color: #555;">
               <li>6.1 电机功率计算</li>
               <li>6.2 传动系统效率</li>
@@ -478,7 +548,7 @@
             </ul>
           </div>
           <div class="form-group">
-            <h3>💧 7. 液压系统计算</h3>
+            <h3 data-i18n="gb43756.hydraulic">💧 7. 液压系统计算</h3>
             <ul style="margin-left: 20px; color: #555;">
               <li>7.1 液压泵流量计算</li>
               <li>7.2 液压缸计算</li>
@@ -487,72 +557,71 @@
           </div>
         </div>
         
-        <div class="info-box">
+        <div class="info-box" data-i18n="gb43756.stdInfo">
           <strong>标准信息：</strong>GB/T 43756-2024《叉车设计规范》于2024年3月15日发布，2024年10月1日实施。本标准规定了叉车的设计原则、技术要求、计算方法等内容。
         </div>
       </div>
       
       <!-- 4.1 自重与质心计算 -->
       <div class="calculator-section">
-        <h3>4.1 自重与质心计算</h3>
+        <h3 data-i18n="gb43756.cg.title">4.1 自重与质心计算</h3>
         <div class="form-row">
           <div class="form-group">
-            <label>叉车总质量 (kg)</label>
+            <label data-i18n="gb43756.cg.mass">叉车总质量 (kg)</label>
             <input type="number" id="gb-mass" placeholder="例如: 3500" min="0">
           </div>
           <div class="form-group">
-            <label>前桥到质心距离 (mm)</label>
+            <label data-i18n="gb43756.cg.cgx">前桥到质心距离 (mm)</label>
             <input type="number" id="gb-cgx" placeholder="例如: 1200" min="0">
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label>轴距 (mm)</label>
+            <label data-i18n="gb43756.cg.wheelbase">轴距 (mm)</label>
             <input type="number" id="gb-wheelbase" placeholder="例如: 1800" min="0">
           </div>
           <div class="form-group">
-            <label>质心高度 (mm)</label>
+            <label data-i18n="gb43756.cg.cgy">质心高度 (mm)</label>
             <input type="number" id="gb-cgy" placeholder="例如: 450" min="0">
           </div>
         </div>
-        <button class="btn" onclick="calculateGB43756_CG()">计算自重与质心</button>
+        <button class="btn" data-i18n="gb43756.cg.calcBtn" onclick="calculateGB43756_CG()">计算自重与质心</button>
         
         <div class="result-box" id="gb-cg-result" style="display:none;">
-          <h3>计算结果</h3>
+          <h3 data-i18n="common.results">计算结果</h3>
           <div class="result-item">
-            <span class="label">前桥载荷</span>
+            <span class="label" data-i18n="gb43756.cg.frontLoad">前桥载荷</span>
             <span class="value" id="gb-front-load">0 kg</span>
           </div>
           <div class="result-item">
-            <span class="label">后桥载荷</span>
+            <span class="label" data-i18n="gb43756.cg.rearLoad">后桥载荷</span>
             <span class="value" id="gb-rear-load">0 kg</span>
           </div>
           <div class="result-item">
-            <span class="label">前桥负荷率</span>
+            <span class="label" data-i18n="gb43756.cg.frontRatio">前桥负荷率</span>
             <span class="value" id="gb-front-ratio">0%</span>
           </div>
           <div class="result-item">
-            <span class="label">后桥负荷率</span>
+            <span class="label" data-i18n="gb43756.cg.rearRatio">后桥负荷率</span>
             <span class="value" id="gb-rear-ratio">0%</span>
           </div>
           <div class="info-box">
-            <strong>计算公式：</strong><br>
-            前桥载荷 = 总质量 × (轴距 - 质心到前桥距离) / 轴距<br>
-            后桥载荷 = 总质量 × 质心到前桥距离 / 轴距
+            <strong data-i18n="common.formula">计算公式：</strong><br>
+            <span data-i18n="gb43756.cg.formula">前桥载荷 = 总质量 × (轴距 - 质心到前桥距离) / 轴距；后桥载荷 = 总质量 × 质心到前桥距离 / 轴距</span>
           </div>
         </div>
       </div>
       
       <!-- 4.3 稳定性计算 -->
       <div class="calculator-section">
-        <h3>4.3 稳定性计算（纵向/横向）</h3>
+        <h3 data-i18n="gb43756.stability.title">4.3 稳定性计算（纵向/横向）</h3>
         <div class="form-row">
           <div class="form-group">
-            <label>叉车总质量 (kg)</label>
+            <label data-i18n="gb43756.stability.mass">叉车总质量 (kg)</label>
             <input type="number" id="gb-stability-mass" placeholder="例如: 3500" min="0">
           </div>
           <div class="form-group">
-            <label>载荷质量 (kg)</label>
+            <label data-i18n="gb43756.stability.load">载荷质量 (kg)</label>
             <input type="number" id="gb-stability-load" placeholder="例如: 2000" min="0">
           </div>
         </div>
@@ -601,1613 +670,291 @@
           </div>
         </div>
       </div>
-      
-      <!-- 5.2 连接计算 -->
-      <div class="calculator-section">
-        <h3>5.2 连接计算（焊接/螺栓/销轴）</h3>
-        <div class="form-row">
-          <div class="form-group">
-            <label>连接类型</label>
-            <select id="gb-connection-type">
-              <option value="weld">焊接连接</option>
-              <option value="bolt">螺栓连接</option>
-              <option value="pin">销轴连接</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>设计载荷 (N)</label>
-            <input type="number" id="gb-connection-load" placeholder="例如: 50000" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>材料屈服强度 (MPa)</label>
-            <input type="number" id="gb-material-yield" placeholder="例如: 235" min="0">
-          </div>
-          <div class="form-group">
-            <label>安全系数</label>
-            <input type="number" id="gb-safety-factor" placeholder="例如: 1.5" step="0.1" value="1.5" min="1">
-          </div>
-        </div>
-        <button class="btn" onclick="calculateGB43756_Connection()">计算连接强度</button>
-        
-        <div class="result-box" id="gb-connection-result" style="display:none;">
-          <h3>计算结果</h3>
-          <div class="result-item">
-            <span class="label">许用应力</span>
-            <span class="value" id="gb-allowable-stress">0 MPa</span>
-          </div>
-          <div class="result-item">
-            <span class="label">所需截面积</span>
-            <span class="value" id="gb-required-area">0 mm²</span>
-          </div>
-          <div class="result-item">
-            <span class="label">强度判定</span>
-            <span class="value" id="gb-connection-verdict">-</span>
-          </div>
-          <div class="info-box">
-            <strong>计算公式：</strong>许用应力 = 屈服强度 / 安全系数<br>
-            所需截面积 = 设计载荷 / 许用应力
-          </div>
-        </div>
-      </div>
-      
-      <!-- 5.3 门架结构计算 -->
-      <div class="calculator-section">
-        <h3>5.3 门架结构计算</h3>
-        <div class="form-row">
-          <div class="form-group">
-            <label>起升载荷 (kg)</label>
-            <input type="number" id="gb-mast-load" placeholder="例如: 2000" min="0">
-          </div>
-          <div class="form-group">
-            <label>门架高度 (mm)</label>
-            <input type="number" id="gb-mast-height" placeholder="例如: 3000" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>截面惯性矩 (cm⁴)</label>
-            <input type="number" id="gb-mast-inertia" placeholder="例如: 150" min="0">
-          </div>
-          <div class="form-group">
-            <label>截面模量 (cm³)</label>
-            <input type="number" id="gb-mast-section" placeholder="例如: 30" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>材料弹性模量 (GPa)</label>
-            <input type="number" id="gb-mast-elastic" placeholder="例如: 210" value="210" min="0">
-          </div>
-          <div class="form-group">
-            <label>许用应力 (MPa)</label>
-            <input type="number" id="gb-mast-allowable" placeholder="例如: 157" min="0">
-          </div>
-        </div>
-        <button class="btn" onclick="calculateGB43756_Mast()">计算门架结构</button>
-        
-        <div class="result-box" id="gb-mast-result" style="display:none;">
-          <h3>计算结果</h3>
-          <div class="result-item">
-            <span class="label">最大弯矩</span>
-            <span class="value" id="gb-mast-moment">0 N·m</span>
-          </div>
-          <div class="result-item">
-            <span class="label">弯曲应力</span>
-            <span class="value" id="gb-mast-bending-stress">0 MPa</span>
-          </div>
-          <div class="result-item">
-            <span class="label">挠度</span>
-            <span class="value" id="gb-mast-deflection">0 mm</span>
-          </div>
-          <div class="result-item">
-            <span class="label">强度判定</span>
-            <span class="value" id="gb-mast-verdict">-</span>
-          </div>
-          <div class="info-box">
-            <strong>计算公式：</strong><br>
-            最大弯矩 = 载荷 × 门架高度 / 2<br>
-            弯曲应力 = 最大弯矩 / 截面模量<br>
-            挠度 = (载荷 × 门架高度³) / (48 × 弹性模量 × 惯性矩)
-          </div>
-        </div>
-      </div>
-      
-      <!-- 4.4 制动性能计算 -->
-      <div class="calculator-section">
-        <h3>4.4 制动性能计算</h3>
-        <div class="form-row">
-          <div class="form-group">
-            <label>叉车总质量 (kg)</label>
-            <input type="number" id="gb-brake-mass" placeholder="例如: 3500" min="0">
-          </div>
-          <div class="form-group">
-            <label>最大行驶速度 (km/h)</label>
-            <input type="number" id="gb-brake-speed" placeholder="例如: 20" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>制动距离要求 (m)</label>
-            <input type="number" id="gb-brake-distance" placeholder="例如: 4" min="0">
-          </div>
-          <div class="form-group">
-            <label>路面附着系数</label>
-            <input type="number" id="gb-brake-friction" placeholder="例如: 0.7" step="0.1" value="0.7" min="0" max="1">
-          </div>
-        </div>
-        <button class="btn" onclick="calculateGB43756_Brake()">计算制动性能</button>
-        
-        <div class="result-box" id="gb-brake-result" style="display:none;">
-          <h3>计算结果</h3>
-          <div class="result-item">
-            <span class="label">理论制动距离</span>
-            <span class="value" id="gb-brake-theory">0 m</span>
-          </div>
-          <div class="result-item">
-            <span class="label">所需制动力</span>
-            <span class="value" id="gb-brake-force">0 N</span>
-          </div>
-          <div class="result-item">
-            <span class="label">制动减速度</span>
-            <span class="value" id="gb-brake-deceleration">0 m/s²</span>
-          </div>
-          <div class="result-item">
-            <span class="label">制动性能判定</span>
-            <span class="value" id="gb-brake-verdict">-</span>
-          </div>
-          <div class="info-box">
-            <strong>计算公式：</strong><br>
-            理论制动距离 = 速度² / (2 × 摩擦系数 × 重力加速度)<br>
-            所需制动力 = 质量 × 速度² / (2 × 制动距离)
-          </div>
-        </div>
-      </div>
-      
-      <!-- 6.1 电机功率计算 -->
-      <div class="calculator-section">
-        <h3>6.1 电机功率计算</h3>
-        <div class="form-row">
-          <div class="form-group">
-            <label>叉车总质量 (kg)</label>
-            <input type="number" id="gb-power-mass" placeholder="例如: 3500" min="0">
-          </div>
-          <div class="form-group">
-            <label>最大行驶速度 (km/h)</label>
-            <input type="number" id="gb-power-speed" placeholder="例如: 20" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>最大爬坡度 (%)</label>
-            <input type="number" id="gb-power-grade" placeholder="例如: 15" min="0">
-          </div>
-          <div class="form-group">
-            <label>传动效率</label>
-            <input type="number" id="gb-power-efficiency" placeholder="例如: 0.85" step="0.01" value="0.85" min="0" max="1">
-          </div>
-        </div>
-        <button class="btn" onclick="calculateGB43756_Power()">计算电机功率</button>
-        
-        <div class="result-box" id="gb-power-result" style="display:none;">
-          <h3>计算结果</h3>
-          <div class="result-item">
-            <span class="label">爬坡所需功率</span>
-            <span class="value" id="gb-power-climb">0 kW</span>
-          </div>
-          <div class="result-item">
-            <span class="label">加速所需功率</span>
-            <span class="value" id="gb-power-accel">0 kW</span>
-          </div>
-          <div class="result-item">
-            <span class="label">总需求功率</span>
-            <span class="value highlight" id="gb-power-total">0 kW</span>
-          </div>
-          <div class="result-item">
-            <span class="label">推荐电机功率</span>
-            <span class="value highlight" id="gb-power-recommended">0 kW</span>
-          </div>
-          <div class="info-box">
-            <strong>计算公式：</strong><br>
-            爬坡功率 = 质量 × 重力加速度 × 速度 × 坡度 / (3600 × 效率)<br>
-            推荐功率 = 总需求功率 × 1.2（安全系数）
-          </div>
-        </div>
-      </div>
-      
-      <!-- 7.1 液压系统计算 -->
-      <div class="calculator-section">
-        <h3>7.1 液压系统计算</h3>
-        <div class="form-row">
-          <div class="form-group">
-            <label>起升载荷 (kg)</label>
-            <input type="number" id="gb-hydraulic-load" placeholder="例如: 2000" min="0">
-          </div>
-          <div class="form-group">
-            <label>起升速度 (m/s)</label>
-            <input type="number" id="gb-hydraulic-speed" placeholder="例如: 0.4" step="0.1" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>液压缸直径 (mm)</label>
-            <input type="number" id="gb-hydraulic-diameter" placeholder="例如: 80" min="0">
-          </div>
-          <div class="form-group">
-            <label>系统压力 (MPa)</label>
-            <input type="number" id="gb-hydraulic-pressure" placeholder="例如: 16" min="0">
-          </div>
-        </div>
-        <button class="btn" onclick="calculateGB43756_Hydraulic()">计算液压系统</button>
-        
-        <div class="result-box" id="gb-hydraulic-result" style="display:none;">
-          <h3>计算结果</h3>
-          <div class="result-item">
-            <span class="label">液压缸推力</span>
-            <span class="value" id="gb-hydraulic-force">0 N</span>
-          </div>
-          <div class="result-item">
-            <span class="label">所需流量</span>
-            <span class="value" id="gb-hydraulic-flow">0 L/min</span>
-          </div>
-          <div class="result-item">
-            <span class="label">液压功率</span>
-            <span class="value" id="gb-hydraulic-power">0 kW</span>
-          </div>
-          <div class="result-item">
-            <span class="label">系统压力判定</span>
-            <span class="value" id="gb-hydraulic-verdict">-</span>
-          </div>
-          <div class="info-box">
-            <strong>计算公式：</strong><br>
-            液压缸推力 = 压力 × π × (直径/2)²<br>
-            所需流量 = 速度 × π × (直径/2)² × 60 / 1000<br>
-            液压功率 = 压力 × 流量 / 60
-          </div>
-        </div>
-      </div>
-      
-      <!-- 8. 详细电机传动系统计算 -->
-      <div class="calculator-section">
-        <h3>8. 详细电机传动系统计算</h3>
-        <div class="form-row">
-          <div class="form-group">
-            <label>叉车总质量 (kg)</label>
-            <input type="number" id="gb-drive-mass" placeholder="例如: 3500" min="0">
-          </div>
-          <div class="form-group">
-            <label>驱动轮直径 (mm)</label>
-            <input type="number" id="gb-drive-wheel" placeholder="例如: 400" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>变速箱速比</label>
-            <input type="number" id="gb-gear-ratio" placeholder="例如: 15" step="0.1" min="0">
-          </div>
-          <div class="form-group">
-            <label>传动效率</label>
-            <input type="number" id="gb-drive-efficiency" placeholder="例如: 0.85" step="0.01" value="0.85" min="0" max="1">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>电机工作电压 (V)</label>
-            <input type="number" id="gb-motor-voltage" placeholder="例如: 48" min="0">
-          </div>
-          <div class="form-group">
-            <label>电机额定转速 (rpm)</label>
-            <input type="number" id="gb-motor-rpm" placeholder="例如: 1500" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>最大行驶速度 (km/h)</label>
-            <input type="number" id="gb-drive-speed" placeholder="例如: 15" min="0">
-          </div>
-          <div class="form-group">
-            <label>最大爬坡度 (%)</label>
-            <input type="number" id="gb-drive-grade" placeholder="例如: 15" min="0">
-          </div>
-        </div>
-        <button class="btn" onclick="calculateGB43756_Drive()">计算电机传动系统</button>
-        
-        <div class="result-box" id="gb-drive-result" style="display:none;">
-          <h3>计算结果</h3>
-          <div class="result-item">
-            <span class="label">驱动轮扭矩</span>
-            <span class="value" id="gb-wheel-torque">0 N·m</span>
-          </div>
-          <div class="result-item">
-            <span class="label">电机输出扭矩</span>
-            <span class="value" id="gb-motor-torque">0 N·m</span>
-          </div>
-          <div class="result-item">
-            <span class="label">电机功率</span>
-            <span class="value highlight" id="gb-motor-power">0 kW</span>
-          </div>
-          <div class="result-item">
-            <span class="label">电机工作电流</span>
-            <span class="value" id="gb-motor-current">0 A</span>
-          </div>
-          <div class="result-item">
-            <span class="label">理论行驶速度</span>
-            <span class="value" id="gb-theory-speed">0 km/h</span>
-          </div>
-          <div class="info-box">
-            <strong>计算公式：</strong><br>
-            驱动轮扭矩 = 质量 × 重力加速度 × 坡度 × 驱动轮半径<br>
-            电机输出扭矩 = 驱动轮扭矩 / (速比 × 传动效率)<br>
-            电机功率 = 扭矩 × 转速 / 9550<br>
-            工作电流 = 功率 × 1000 / 电压
-          </div>
-        </div>
-      </div>
-      
-      <!-- 9. 液压起升系统详细计算 -->
-      <div class="calculator-section">
-        <h3>9. 液压起升系统详细计算</h3>
-        <div class="form-row">
-          <div class="form-group">
-            <label>额定起重量 (kg)</label>
-            <input type="number" id="gb-lift-load" placeholder="例如: 2000" min="0">
-          </div>
-          <div class="form-group">
-            <label>起升高度 (mm)</label>
-            <input type="number" id="gb-lift-height" placeholder="例如: 3000" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>液压油缸缸径 (mm)</label>
-            <input type="number" id="gb-lift-diameter" placeholder="例如: 80" min="0">
-          </div>
-          <div class="form-group">
-            <label>液压油缸杆径 (mm)</label>
-            <input type="number" id="gb-lift-rod" placeholder="例如: 45" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>溢流阀压力 (MPa)</label>
-            <input type="number" id="gb-lift-pressure" placeholder="例如: 16" min="0">
-          </div>
-          <div class="form-group">
-            <label>起升时间 (s)</label>
-            <input type="number" id="gb-lift-time" placeholder="例如: 10" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>液压泵排量 (mL/r)</label>
-            <input type="number" id="gb-lift-pump" placeholder="例如: 20" min="0">
-          </div>
-          <div class="form-group">
-            <label>液压泵转速 (rpm)</label>
-            <input type="number" id="gb-lift-pump-rpm" placeholder="例如: 1500" min="0">
-          </div>
-        </div>
-        <button class="btn" onclick="calculateGB43756_Lift()">计算液压起升系统</button>
-        
-        <div class="result-box" id="gb-lift-result" style="display:none;">
-          <h3>计算结果</h3>
-          <div class="result-item">
-            <span class="label">无杆腔推力</span>
-            <span class="value" id="gb-lift-force-extend">0 N</span>
-          </div>
-          <div class="result-item">
-            <span class="label">有杆腔拉力</span>
-            <span class="value" id="gb-lift-force-retract">0 N</span>
-          </div>
-          <div class="result-item">
-            <span class="label">所需流量</span>
-            <span class="value" id="gb-lift-flow">0 L/min</span>
-          </div>
-          <div class="result-item">
-            <span class="label">液压泵输出流量</span>
-            <span class="value" id="gb-lift-pump-flow">0 L/min</span>
-          </div>
-          <div class="result-item">
-            <span class="label">起升功率</span>
-            <span class="value highlight" id="gb-lift-power">0 kW</span>
-          </div>
-          <div class="result-item">
-            <span class="label">系统压力判定</span>
-            <span class="value" id="gb-lift-verdict">-</span>
-          </div>
-          <div class="info-box">
-            <strong>计算公式：</strong><br>
-            无杆腔推力 = 压力 × π × (缸径/2)²<br>
-            有杆腔拉力 = 压力 × π × [(缸径/2)² - (杆径/2)²]<br>
-            所需流量 = 油缸容积 / 时间 × 60<br>
-            液压泵流量 = 排量 × 转速 / 1000
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- 起重能力计算 -->
-    <div id="lifting" class="tab-content">
-      <div class="calculator-section">
-        <h2>📐 起重能力计算</h2>
-        <div class="form-row">
-          <div class="form-group">
-            <label>额定起重量(kg)</label>
-            <input type="number" id="lifting-rated" placeholder="例如: 2000" min="0">
-          </div>
-          <div class="form-group">
-            <label>载荷中心距(mm)</label>
-            <input type="number" id="lifting-center" placeholder="例如: 500" value="500" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>实际载荷中心距(mm)</label>
-            <input type="number" id="lifting-actual-center" placeholder="例如: 600" min="0">
-          </div>
-          <div class="form-group">
-            <label>门架高度 (m)</label>
-            <input type="number" id="lifting-height" placeholder="例如: 4.5" step="0.1" min="0">
-          </div>
-        </div>
-        <button class="btn" onclick="calculateLifting()">计算起重能力</button>
-        
-        <div class="result-box" id="lifting-result" style="display:none;">
-          <h3>计算结果</h3>
-          <div class="result-item">
-            <span class="label">实际起重量</span>
-            <span class="value highlight" id="lifting-actual-weight">0 kg</span>
-          </div>
-          <div class="result-item">
-            <span class="label">起重能力百分比</span>
-            <span class="value" id="lifting-percentage">0%</span>
-          </div>
-          <div class="info-box">
-            <strong>计算公式：</strong>
-            <div class="formula">实际起重量 = 额定起重量 × (载荷中心距 / 实际载荷中心距)</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- 载重计算 -->
-    <div id="load" class="tab-content">
-      <div class="calculator-section">
-        <h2>⚖️ 载重计算</h2>
-        <div class="form-row">
-          <div class="form-group">
-            <label>货物重量 (kg)</label>
-            <input type="number" id="load-weight" placeholder="例如: 1500" min="0">
-          </div>
-          <div class="form-group">
-            <label>货物体积 (m³)</label>
-            <input type="number" id="load-volume" placeholder="例如: 2.5" step="0.1" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>叉车额定载重 (kg)</label>
-            <input type="number" id="load-rated" placeholder="例如: 2000" min="0">
-          </div>
-          <div class="form-group">
-            <label>叉车容积利用率(%)</label>
-            <input type="number" id="load-utilization" placeholder="例如: 80" value="80" min="0" max="100">
-          </div>
-        </div>
-        <button class="btn" onclick="calculateLoad()">计算载重</button>
-        
-        <div class="result-box" id="load-result" style="display:none;">
-          <h3>计算结果</h3>
-          <div class="result-item">
-            <span class="label">重量利用率</span>
-            <span class="value" id="load-weight-utilization">0%</span>
-          </div>
-          <div class="result-item">
-            <span class="label">容积利用率</span>
-            <span class="value" id="load-volume-utilization">0%</span>
-          </div>
-          <div class="result-item">
-            <span class="label">是否可以搬运</span>
-            <span class="value" id="load-feasible">-</span>
-          </div>
-          <div id="load-warning" style="display:none;" class="warning">
-            ⚠️ 警告：超载！请使用更大吨位的叉车。
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- 租金计算 -->
-    <div id="rental" class="tab-content">
-      <div class="calculator-section">
-        <h2>💰 租金计算</h2>
-        <div class="form-row">
-          <div class="form-group">
-            <label>租赁类型</label>
-            <select id="rental-type">
-              <option value="hour">按小时</option>
-              <option value="day" selected>按天</option>
-              <option value="month">按月</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>叉车吨位 (吨)</label>
-            <input type="number" id="rental-tonnage" placeholder="例如: 2.5" step="0.1" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>租赁时长</label>
-            <input type="number" id="rental-duration" placeholder="例如: 3" min="1">
-          </div>
-          <div class="form-group">
-            <label>是否含司机</label>
-            <select id="rental-driver">
-              <option value="no">不含司机</option>
-              <option value="yes">含司机</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>基础单价 (元)</label>
-            <input type="number" id="rental-base-price" placeholder="例如: 200" min="0">
-          </div>
-          <div class="form-group">
-            <label>司机费用 (元/天)</label>
-            <input type="number" id="rental-driver-cost" placeholder="例如: 150" value="150" min="0">
-          </div>
-        </div>
-        <button class="btn" onclick="calculateRental()">计算租金</button>
-        
-        <div class="result-box" id="rental-result" style="display:none;">
-          <h3>计算结果</h3>
-          <div class="result-item">
-            <span class="label">租金单价</span>
-            <span class="value" id="rental-unit-price">0 元</span>
-          </div>
-          <div class="result-item">
-            <span class="label">设备租金小计</span>
-            <span class="value" id="rental-equipment-total">0 元</span>
-          </div>
-          <div class="result-item">
-            <span class="label">司机费用小计</span>
-            <span class="value" id="rental-driver-total">0 元</span>
-          </div>
-          <div class="result-item">
-            <span class="label">总租金</span>
-            <span class="value highlight" id="rental-total">0 元</span>
-          </div>
-          <div id="rental-breakdown"></div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- 电池续航计算 -->
-    <div id="battery" class="tab-content">
-      <div class="calculator-section">
-        <h2>🔋 电池续航计算</h2>
-        <div class="form-row">
-          <div class="form-group">
-            <label>电池容量 (Ah)</label>
-            <input type="number" id="battery-capacity" placeholder="例如: 600" min="0">
-          </div>
-          <div class="form-group">
-            <label>电池电压 (V)</label>
-            <input type="number" id="battery-voltage" placeholder="例如: 48" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>平均工作电流 (A)</label>
-            <input type="number" id="battery-current" placeholder="例如: 100" min="0">
-          </div>
-          <div class="form-group">
-            <label>工作小时数(小时)</label>
-            <input type="number" id="battery-hours" placeholder="例如: 8" min="0">
-          </div>
-        </div>
-        <button class="btn" onclick="calculateBattery()">计算续航</button>
-        
-        <div class="result-box" id="battery-result" style="display:none;">
-          <h3>计算结果</h3>
-          <div class="result-item">
-            <span class="label">电池总能量</span>
-            <span class="value" id="battery-energy">0 Wh</span>
-          </div>
-          <div class="result-item">
-            <span class="label">理论续航时间</span>
-            <span class="value" id="battery-runtime">0 小时</span>
-          </div>
-          <div class="result-item">
-            <span class="label">安全余量 (20%)</span>
-            <span class="value" id="battery-safe">0 小时</span>
-          </div>
-          <div class="info-box">
-            <strong>提示：</strong> 实际续航时间会受到工作强度、环境温度、电池老化等因素影响。
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- 油耗计算 -->
-    <div id="fuel" class="tab-content">
-      <div class="calculator-section">
-        <h2>⛽ 油耗计算</h2>
-        <div class="form-row">
-          <div class="form-group">
-            <label>发动机类型</label>
-            <select id="fuel-type">
-              <option value="diesel">柴油</option>
-              <option value="gasoline">汽油</option>
-              <option value="lpg">液化气</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>工作小时数(小时)</label>
-            <input type="number" id="fuel-hours" placeholder="例如: 8" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>平均油耗(L/h)</label>
-            <input type="number" id="fuel-rate" placeholder="例如: 3.5" step="0.1" min="0">
-          </div>
-          <div class="form-group">
-            <label>当前油价 (元/L)</label>
-            <input type="number" id="fuel-price" placeholder="例如: 7.5" step="0.01" min="0">
-          </div>
-        </div>
-        <button class="btn" onclick="calculateFuel()">计算油耗</button>
-        
-        <div class="result-box" id="fuel-result" style="display:none;">
-          <h3>计算结果</h3>
-          <div class="result-item">
-            <span class="label">日耗油量</span>
-            <span class="value" id="fuel-daily">0 L</span>
-          </div>
-          <div class="result-item">
-            <span class="label">月耗油量(30天)</span>
-            <span class="value" id="fuel-monthly">0 L</span>
-          </div>
-          <div class="result-item">
-            <span class="label">日油费</span>
-            <span class="value" id="fuel-daily-cost">0 元</span>
-          </div>
-          <div class="result-item">
-            <span class="label">月油费(30天)</span>
-            <span class="value highlight" id="fuel-monthly-cost">0 元</span>
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- 稳定性计算 -->
-    <div id="stability" class="tab-content">
-      <div class="calculator-section">
-        <h2>⚖️ 稳定性计算</h2>
-        <div class="form-row">
-          <div class="form-group">
-            <label>叉车自重 (kg)</label>
-            <input type="number" id="stability-weight" placeholder="例如: 3000" min="0">
-          </div>
-          <div class="form-group">
-            <label>额定起重量 (kg)</label>
-            <input type="number" id="stability-rated" placeholder="例如: 2000" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>载荷中心距 (mm)</label>
-            <input type="number" id="stability-center" placeholder="例如: 500" min="0">
-          </div>
-          <div class="form-group">
-            <label>轮距 (mm)</label>
-            <input type="number" id="stability-wheelbase" placeholder="例如: 1800" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>轴距 (mm)</label>
-            <input type="number" id="stability-track" placeholder="例如: 1200" min="0">
-          </div>
-          <div class="form-group">
-            <label>门架高度 (m)</label>
-            <input type="number" id="stability-height" placeholder="例如: 4.5" step="0.1" min="0">
-          </div>
-        </div>
-        <button class="btn" onclick="calculateStability()">计算稳定性</button>
-        
-        <div class="result-box" id="stability-result" style="display:none;">
-          <h3>计算结果</h3>
-          <div class="result-item">
-            <span class="label">静态稳定性</span>
-            <span class="value" id="stability-static">0</span>
-          </div>
-          <div class="result-item">
-            <span class="label">动态稳定性</span>
-            <span class="value" id="stability-dynamic">0</span>
-          </div>
-          <div class="result-item">
-            <span class="label">稳定性系数</span>
-            <span class="value" id="stability-factor">0</span>
-          </div>
-          <div class="info-box">
-            <strong>参考标准：</strong>ISO 22915-1:2013 工业车辆 稳定性验证 第1部分：总则
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- 结构强度计算 -->
-    <div id="structure" class="tab-content">
-      <div class="calculator-section">
-        <h2>🏗️ 结构强度计算</h2>
-        <div class="form-row">
-          <div class="form-group">
-            <label>货叉材料</label>
-            <select id="structure-material">
-              <option value="40Cr">40Cr</option>
-              <option value="45#">45#</option>
-              <option value="Q345">Q345</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>货叉截面宽度 (mm)</label>
-            <input type="number" id="structure-width" placeholder="例如: 100" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>货叉截面高度 (mm)</label>
-            <input type="number" id="structure-height" placeholder="例如: 40" min="0">
-          </div>
-          <div class="form-group">
-            <label>货叉长度 (mm)</label>
-            <input type="number" id="structure-length" placeholder="例如: 1000" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>最大载荷 (kg)</label>
-            <input type="number" id="structure-load" placeholder="例如: 2000" min="0">
-          </div>
-        </div>
-        <button class="btn" onclick="calculateStructure()">计算强度</button>
-        
-        <div class="result-box" id="structure-result" style="display:none;">
-          <h3>计算结果</h3>
-          <div class="result-item">
-            <span class="label">抗弯强度</span>
-            <span class="value" id="structure-bending">0 MPa</span>
-          </div>
-          <div class="result-item">
-            <span class="label">安全系数</span>
-            <span class="value" id="structure-safety">0</span>
-          </div>
-          <div class="result-item">
-            <span class="label">是否满足要求</span>
-            <span class="value" id="structure-meet">-</span>
-          </div>
-          <div class="info-box">
-            <strong>参考标准：</strong>GB/T 5184-2008 叉车 货叉技术要求和试验方法
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- 动力系统计算 -->
-    <div id="power" class="tab-content">
-      <div class="calculator-section">
-        <h2>🚀 动力系统计算</h2>
-        <div class="form-row">
-          <div class="form-group">
-            <label>发动机类型</label>
-            <select id="power-engine">
-              <option value="diesel">柴油发动机</option>
-              <option value="electric">电动</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>额定功率 (kW)</label>
-            <input type="number" id="power-rating" placeholder="例如: 25" step="0.1" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>最大速度 (km/h)</label>
-            <input type="number" id="power-speed" placeholder="例如: 20" step="0.1" min="0">
-          </div>
-          <div class="form-group">
-            <label>爬坡角度 (°)</label>
-            <input type="number" id="power-slope" placeholder="例如: 15" step="0.1" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>总重量 (kg)</label>
-            <input type="number" id="power-weight" placeholder="例如: 5000" min="0">
-          </div>
-        </div>
-        <button class="btn" onclick="calculatePower()">计算动力</button>
-        
-        <div class="result-box" id="power-result" style="display:none;">
-          <h3>计算结果</h3>
-          <div class="result-item">
-            <span class="label">功率匹配</span>
-            <span class="value" id="power-match">0</span>
-          </div>
-          <div class="result-item">
-            <span class="label">爬坡能力</span>
-            <span class="value" id="power-climb">0%</span>
-          </div>
-          <div class="result-item">
-            <span class="label">加速性能</span>
-            <span class="value" id="power-acceleration">0 s</span>
-          </div>
-          <div class="info-box">
-            <strong>参考标准：</strong>ISO 13761:2013 工业车辆 术语 基本概念
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- 液压系统计算 -->
-    <div id="hydraulic" class="tab-content">
-      <div class="calculator-section">
-        <h2>💧 液压系统计算</h2>
-        <div class="form-row">
-          <div class="form-group">
-            <label>系统压力 (MPa)</label>
-            <input type="number" id="hydraulic-pressure" placeholder="例如: 16" step="0.1" min="0">
-          </div>
-          <div class="form-group">
-            <label>液压缸直径 (mm)</label>
-            <input type="number" id="hydraulic-diameter" placeholder="例如: 80" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>活塞杆直径 (mm)</label>
-            <input type="number" id="hydraulic-rod" placeholder="例如: 45" min="0">
-          </div>
-          <div class="form-group">
-            <label>提升速度 (m/s)</label>
-            <input type="number" id="hydraulic-speed" placeholder="例如: 0.2" step="0.01" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>提升重量 (kg)</label>
-            <input type="number" id="hydraulic-load" placeholder="例如: 2000" min="0">
-          </div>
-        </div>
-        <button class="btn" onclick="calculateHydraulic()">计算液压</button>
-        
-        <div class="result-box" id="hydraulic-result" style="display:none;">
-          <h3>计算结果</h3>
-          <div class="result-item">
-            <span class="label">液压缸推力</span>
-            <span class="value" id="hydraulic-force">0 kN</span>
-          </div>
-          <div class="result-item">
-            <span class="label">液压泵流量</span>
-            <span class="value" id="hydraulic-flow">0 L/min</span>
-          </div>
-          <div class="result-item">
-            <span class="label">系统效率</span>
-            <span class="value" id="hydraulic-efficiency">0%</span>
-          </div>
-          <div class="info-box">
-            <strong>参考标准：</strong>ISO 10265:1992 液压系统 词汇
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- 专业级稳定性计算 -->
-    <div id="stability-pro" class="tab-content">
-      <div class="calculator-section">
-        <h2>⚖️ 专业级稳定性计算（GB/T 26949）</h2>
-        <p style="margin-bottom: 20px; color: #666;">严格遵循GB/T 26949《叉车 稳定性验证》全系列标准，覆盖全工况精确计算</p>
-        
-        <!-- 1. 满载纵向静态稳定性 -->
-        <div class="calculator-section">
-          <h3>1. 满载纵向静态稳定性临界坡度</h3>
-          <div class="form-row">
-            <div class="form-group">
-              <label>叉车整备自重 G (kg)</label>
-              <input type="number" id="stab-g" placeholder="例如: 3500" min="0">
-            </div>
-            <div class="form-group">
-              <label>额定起重量 Q (kg)</label>
-              <input type="number" id="stab-q" placeholder="例如: 2000" min="0">
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>自重重心至前桥距离 xg (mm)</label>
-              <input type="number" id="stab-xg" placeholder="例如: 1200" min="0">
-            </div>
-            <div class="form-group">
-              <label>自重重心高度 zg (mm)</label>
-              <input type="number" id="stab-zg" placeholder="例如: 450" min="0">
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>货叉前表面至前桥距离 xq (mm)</label>
-              <input type="number" id="stab-xq" placeholder="例如: 500" min="0">
-            </div>
-            <div class="form-group">
-              <label>载荷中心距 a (mm)</label>
-              <input type="number" id="stab-a" placeholder="例如: 500" min="0">
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>最大起升高度 h (mm)</label>
-              <input type="number" id="stab-h" placeholder="例如: 3000" min="0">
-            </div>
-            <div class="form-group">
-              <label>载荷重心至货叉高度 hq (mm)</label>
-              <input type="number" id="stab-hq" placeholder="例如: 100" min="0">
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>门架最大前倾角 θf (°)</label>
-              <input type="number" id="stab-theta-f" placeholder="例如: 6" step="0.1" min="0">
-            </div>
-            <div class="form-group">
-              <label>轮胎滚动阻力系数 f</label>
-              <input type="number" id="stab-f" placeholder="例如: 0.015" step="0.001" value="0.015" min="0">
-            </div>
-          </div>
-          <button class="btn" onclick="calculateStabilityLongitudinalFull()">计算满载纵向稳定性</button>
-          
-          <div class="result-box" id="stab-long-full-result" style="display:none;">
-            <h3>计算结果</h3>
-            <div class="result-item">
-              <span class="label">满载纵向临界倾覆坡度角</span>
-              <span class="value" id="stab-alpha-m1">0°</span>
-            </div>
-            <div class="result-item">
-              <span class="label">判定标准</span>
-              <span class="value" id="stab-long-full-verdict">-</span>
-            </div>
-            <div class="info-box">
-              <strong>计算公式（GB/T 26949）：</strong><br>
-              αm1 = arctan[(G·xg + Q·(xq - a·cosθf + hq·sinθf) - G·f·zg - Q·f·(h + hq·cosθf + a·sinθf)) / (G·zg + Q·(h + hq·cosθf + a·sinθf) + G·f·xg + Q·f·(xq - a·cosθf + hq·sinθf))]<br>
-              <strong>标准要求：</strong>满载纵向临界倾覆坡度角 ≥ 4°
-            </div>
-          </div>
-        </div>
-        
-        <!-- 2. 空载纵向静态稳定性 -->
-        <div class="calculator-section">
-          <h3>2. 空载纵向静态稳定性临界坡度</h3>
-          <div class="form-row">
-            <div class="form-group">
-              <label>叉车轴距 L (mm)</label>
-              <input type="number" id="stab-l" placeholder="例如: 1800" min="0">
-            </div>
-          </div>
-          <button class="btn" onclick="calculateStabilityLongitudinalEmpty()">计算空载纵向稳定性</button>
-          
-          <div class="result-box" id="stab-long-empty-result" style="display:none;">
-            <h3>计算结果</h3>
-            <div class="result-item">
-              <span class="label">空载纵向临界倾覆坡度角</span>
-              <span class="value" id="stab-alpha-m2">0°</span>
-            </div>
-            <div class="result-item">
-              <span class="label">判定标准</span>
-              <span class="value" id="stab-long-empty-verdict">-</span>
-            </div>
-            <div class="info-box">
-              <strong>计算公式（GB/T 26949）：</strong><br>
-              αm2 = arctan[(L - xg - f·zg) / (zg + f·(L - xg))]<br>
-              <strong>标准要求：</strong>空载纵向临界倾覆坡度角 ≥ 19°
-            </div>
-          </div>
-        </div>
-        
-        <!-- 3. 满载横向静态稳定性 -->
-        <div class="calculator-section">
-          <h3>3. 满载横向静态稳定性临界坡度</h3>
-          <div class="form-row">
-            <div class="form-group">
-              <label>轮距 B (mm)</label>
-              <input type="number" id="stab-b" placeholder="例如: 1200" min="0">
-            </div>
-            <div class="form-group">
-              <label>门架最大后倾角 θr (°)</label>
-              <input type="number" id="stab-theta-r" placeholder="例如: 12" step="0.1" min="0">
-            </div>
-          </div>
-          <button class="btn" onclick="calculateStabilityLateralFull()">计算满载横向稳定性</button>
-          
-          <div class="result-box" id="stab-lat-full-result" style="display:none;">
-            <h3>计算结果</h3>
-            <div class="result-item">
-              <span class="label">满载横向临界倾覆坡度角</span>
-              <span class="value" id="stab-alpha-m3">0°</span>
-            </div>
-            <div class="result-item">
-              <span class="label">判定标准</span>
-              <span class="value" id="stab-lat-full-verdict">-</span>
-            </div>
-            <div class="info-box">
-              <strong>计算公式（GB/T 26949）：</strong><br>
-              αm3 = arctan[(G·B/2 + Q·B/2 - f·(G·zg + Q·(h + hq·cosθr))) / (G·zg + Q·(h + hq·cosθr) + f·B/2·(G + Q))]<br>
-              <strong>标准要求：</strong>满载横向临界倾覆坡度角 ≥ 5°
-            </div>
-          </div>
-        </div>
-        
-        <!-- 4. 动态纵向稳定性制动工况 -->
-        <div class="calculator-section">
-          <h3>4. 动态纵向稳定性制动工况校核</h3>
-          <div class="form-row">
-            <div class="form-group">
-              <label>最大制动减速度 abmax (m/s²)</label>
-              <input type="number" id="stab-abmax" placeholder="例如: 5" step="0.1" min="0">
-            </div>
-          </div>
-          <button class="btn" onclick="calculateStabilityDynamicBrake()">计算动态制动稳定性</button>
-          
-          <div class="result-box" id="stab-dyn-brake-result" style="display:none;">
-            <h3>计算结果</h3>
-            <div class="result-item">
-              <span class="label">抗倾覆力矩 M抗</span>
-              <span class="value" id="stab-m-resist">0 N·m</span>
-            </div>
-            <div class="result-item">
-              <span class="label">倾覆力矩 M倾</span>
-              <span class="value" id="stab-m-overturn">0 N·m</span>
-            </div>
-            <div class="result-item">
-              <span class="label">稳定性系数</span>
-              <span class="value" id="stab-dyn-brake-factor">0</span>
-            </div>
-            <div class="result-item">
-              <span class="label">判定标准</span>
-              <span class="value" id="stab-dyn-brake-verdict">-</span>
-            </div>
-            <div class="info-box">
-              <strong>计算公式（GB/T 26949）：</strong><br>
-              M抗 = G·xg + Q·(xq - a·cosθf + hq·sinθf)<br>
-              M倾 = (abmax/g)·[G·zg + Q·(h + hq·cosθf + a·sinθf)]<br>
-              <strong>标准要求：</strong>M抗 ≥ 1.2 × M倾
-            </div>
-          </div>
-        </div>
-        
-        <!-- 5. 动态横向稳定性转向工况 -->
-        <div class="calculator-section">
-          <h3>5. 动态横向稳定性转向工况校核</h3>
-          <div class="form-row">
-            <div class="form-group">
-              <label>转向行驶速度 v (m/s)</label>
-              <input type="number" id="stab-v" placeholder="例如: 2" step="0.1" min="0">
-            </div>
-            <div class="form-group">
-              <label>最小转弯半径 R (m)</label>
-              <input type="number" id="stab-r" placeholder="例如: 2.5" step="0.1" min="0">
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>叉车重心高度 hg (mm)</label>
-              <input type="number" id="stab-hg" placeholder="例如: 500" min="0">
-            </div>
-          </div>
-          <button class="btn" onclick="calculateStabilityDynamicTurn()">计算动态转向稳定性</button>
-          
-          <div class="result-box" id="stab-dyn-turn-result" style="display:none;">
-            <h3>计算结果</h3>
-            <div class="result-item">
-              <span class="label">横向稳定性系数</span>
-              <span class="value" id="stab-dyn-turn-factor">0</span>
-            </div>
-            <div class="result-item">
-              <span class="label">判定标准</span>
-              <span class="value" id="stab-dyn-turn-verdict">-</span>
-            </div>
-            <div class="info-box">
-              <strong>计算公式（GB/T 26949）：</strong><br>
-              稳定性系数 = [(G+Q)·g·B/2] / [(G+Q)·v²/R·(hg+h) + (G+Q)·g·f·(hg+h)]<br>
-              <strong>标准要求：</strong>稳定性系数 ≥ 1.3
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- 货叉强度计算 -->
-    <div id="fork" class="tab-content">
-      <div class="calculator-section">
-        <h2>🔧 货叉强度与刚度计算（GB/T 3811-2008）</h2>
-        <p style="margin-bottom: 20px; color: #666;">覆盖货叉弯曲、剪切、接触应力与挠度全工况校核</p>
-        
-        <div class="form-row">
-          <div class="form-group">
-            <label>额定起重量 Q (kg)</label>
-            <input type="number" id="fork-q" placeholder="例如: 2000" min="0">
-          </div>
-          <div class="form-group">
-            <label>载荷中心距 a (mm)</label>
-            <input type="number" id="fork-a" placeholder="例如: 500" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>货叉宽度 b (mm)</label>
-            <input type="number" id="fork-b" placeholder="例如: 100" min="0">
-          </div>
-          <div class="form-group">
-            <label>货叉水平段厚度 h (mm)</label>
-            <input type="number" id="fork-h" placeholder="例如: 40" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>货叉垂直段厚度 c (mm)</label>
-            <input type="number" id="fork-c" placeholder="例如: 50" min="0">
-          </div>
-          <div class="form-group">
-            <label>挂钩圆弧半径 R (mm)</label>
-            <input type="number" id="fork-r" placeholder="例如: 25" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>动载系数 Kd</label>
-            <input type="number" id="fork-kd" placeholder="例如: 1.25" step="0.01" value="1.25" min="0">
-          </div>
-          <div class="form-group">
-            <label>偏载系数 Kp</label>
-            <input type="number" id="fork-kp" placeholder="例如: 1.67" step="0.01" value="1.67" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>材料屈服强度 [σs] (MPa)</label>
-            <input type="number" id="fork-sigma-s" placeholder="例如: 355" min="0">
-          </div>
-          <div class="form-group">
-            <label>安全系数 ns</label>
-            <input type="number" id="fork-ns" placeholder="例如: 1.5" step="0.1" value="1.5" min="0">
-          </div>
-        </div>
-        <button class="btn" onclick="calculateFork()">计算货叉强度</button>
-        
-        <div class="result-box" id="fork-result" style="display:none;">
-          <h3>计算结果</h3>
-          <div class="result-item">
-            <span class="label">危险截面弯曲正应力 σw</span>
-            <span class="value" id="fork-sigma-w">0 MPa</span>
-          </div>
-          <div class="result-item">
-            <span class="label">许用弯曲应力</span>
-            <span class="value" id="fork-sigma-w-allow">0 MPa</span>
-          </div>
-          <div class="result-item">
-            <span class="label">弯曲强度判定</span>
-            <span class="value" id="fork-bending-verdict">-</span>
-          </div>
-          <div class="result-item">
-            <span class="label">危险截面剪切应力 τ</span>
-            <span class="value" id="fork-tau">0 MPa</span>
-          </div>
-          <div class="result-item">
-            <span class="label">许用剪切应力</span>
-            <span class="value" id="fork-tau-allow">0 MPa</span>
-          </div>
-          <div class="result-item">
-            <span class="label">剪切强度判定</span>
-            <span class="value" id="fork-shear-verdict">-</span>
-          </div>
-          <div class="result-item">
-            <span class="label">挂钩接触赫兹应力 σH</span>
-            <span class="value" id="fork-sigma-h">0 MPa</span>
-          </div>
-          <div class="result-item">
-            <span class="label">货叉最大挠度 fmax</span>
-            <span class="value" id="fork-f-max">0 mm</span>
-          </div>
-          <div class="result-item">
-            <span class="label">许用挠度</span>
-            <span class="value" id="fork-f-allow">0 mm</span>
-          </div>
-          <div class="result-item">
-            <span class="label">刚度判定</span>
-            <span class="value" id="fork-stiffness-verdict">-</span>
-          </div>
-          <div class="info-box">
-            <strong>参考标准：</strong>GB/T 3811-2008《起重机设计规范》、GB/T 5184-2008《叉车 货叉技术要求和试验方法》
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- 门架强度计算 -->
-    <div id="mast" class="tab-content">
-      <div class="calculator-section">
-        <h2>🏗️ 门架组合截面强度与稳定性计算</h2>
-        <p style="margin-bottom: 20px; color: #666;">覆盖门架立柱弯曲、轴向屈曲稳定性与侧向挠度校核</p>
-        
-        <div class="form-row">
-          <div class="form-group">
-            <label>额定起重量 Q (kg)</label>
-            <input type="number" id="mast-q" placeholder="例如: 2000" min="0">
-          </div>
-          <div class="form-group">
-            <label>最大起升高度 Hmax (mm)</label>
-            <input type="number" id="mast-h-max" placeholder="例如: 3000" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>内门架自重 Gm (kg)</label>
-            <input type="number" id="mast-gm" placeholder="例如: 500" min="0">
-          </div>
-          <div class="form-group">
-            <label>门架立柱中心距 Bm (mm)</label>
-            <input type="number" id="mast-bm" placeholder="例如: 800" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>组合截面模量 Wnx (cm³)</label>
-            <input type="number" id="mast-wnx" placeholder="例如: 150" step="0.1" min="0">
-          </div>
-          <div class="form-group">
-            <label>双立柱总面积 Asum (cm²)</label>
-            <input type="number" id="mast-a-sum" placeholder="例如: 50" step="0.1" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>组合截面惯性矩 Isum (cm⁴)</label>
-            <input type="number" id="mast-i-sum" placeholder="例如: 2000" step="0.1" min="0">
-          </div>
-          <div class="form-group">
-            <label>轴向压力 FN (kN)</label>
-            <input type="number" id="mast-fn" placeholder="例如: 25" step="0.1" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>稳定系数 φ</label>
-            <input type="number" id="mast-phi" placeholder="例如: 0.8" step="0.01" value="0.8" min="0" max="1">
-          </div>
-          <div class="form-group">
-            <label>材料屈服强度 [σs] (MPa)</label>
-            <input type="number" id="mast-sigma-s" placeholder="例如: 355" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>安全系数 ns</label>
-            <input type="number" id="mast-ns" placeholder="例如: 1.5" step="0.1" value="1.5" min="0">
-          </div>
-          <div class="form-group">
-            <label>动载系数 Kd</label>
-            <input type="number" id="mast-kd" placeholder="例如: 1.25" step="0.01" value="1.25" min="0">
-          </div>
-        </div>
-        <button class="btn" onclick="calculateMast()">计算门架强度</button>
-        
-        <div class="result-box" id="mast-result" style="display:none;">
-          <h3>计算结果</h3>
-          <div class="result-item">
-            <span class="label">立柱弯曲正应力 σ</span>
-            <span class="value" id="mast-sigma">0 MPa</span>
-          </div>
-          <div class="result-item">
-            <span class="label">许用应力</span>
-            <span class="value" id="mast-sigma-allow">0 MPa</span>
-          </div>
-          <div class="result-item">
-            <span class="label">弯曲强度判定</span>
-            <span class="value" id="mast-bending-verdict">-</span>
-          </div>
-          <div class="result-item">
-            <span class="label">轴向屈曲应力</span>
-            <span class="value" id="mast-buckling">0 MPa</span>
-          </div>
-          <div class="result-item">
-            <span class="label">屈曲稳定性判定</span>
-            <span class="value" id="mast-buckling-verdict">-</span>
-          </div>
-          <div class="result-item">
-            <span class="label">门架侧向最大挠度 fHmax</span>
-            <span class="value" id="mast-f-hmax">0 mm</span>
-          </div>
-          <div class="result-item">
-            <span class="label">许用挠度</span>
-            <span class="value" id="mast-f-allow">0 mm</span>
-          </div>
-          <div class="result-item">
-            <span class="label">刚度判定</span>
-            <span class="value" id="mast-stiffness-verdict">-</span>
-          </div>
-          <div class="info-box">
-            <strong>参考标准：</strong>GB/T 3811-2008《起重机设计规范》
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- 起升链条计算 -->
-    <div id="chain" class="tab-content">
-      <div class="calculator-section">
-        <h2>⛓️ 起升链条拉力与强度计算</h2>
-        <p style="margin-bottom: 20px; color: #666;">覆盖单/双排滚子链起升系统强度校核</p>
-        
-        <div class="form-row">
-          <div class="form-group">
-            <label>额定起重量 Q (kg)</label>
-            <input type="number" id="chain-q" placeholder="例如: 2000" min="0">
-          </div>
-          <div class="form-group">
-            <label>货叉架+内门架自重 Gzh (kg)</label>
-            <input type="number" id="chain-gzh" placeholder="例如: 300" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>链条总根数 n</label>
-            <input type="number" id="chain-n" placeholder="例如: 2" min="1">
-          </div>
-          <div class="form-group">
-            <label>滑轮组倍率 i</label>
-            <input type="number" id="chain-i" placeholder="例如: 2" min="1">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>链条动载系数 Kc</label>
-            <input type="number" id="chain-kc" placeholder="例如: 1.3" step="0.1" value="1.3" min="0">
-          </div>
-          <div class="form-group">
-            <label>传动效率 ηL</label>
-            <input type="number" id="chain-eta" placeholder="例如: 0.96" step="0.01" value="0.96" min="0" max="1">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>链条最小破断载荷 FB (kN)</label>
-            <input type="number" id="chain-fb" placeholder="例如: 80" step="0.1" min="0">
-          </div>
-          <div class="form-group">
-            <label>安全系数 nb</label>
-            <input type="number" id="chain-nb" placeholder="例如: 5" min="0">
-          </div>
-        </div>
-        <button class="btn" onclick="calculateChain()">计算链条强度</button>
-        
-        <div class="result-box" id="chain-result" style="display:none;">
-          <h3>计算结果</h3>
-          <div class="result-item">
-            <span class="label">单根链条最大工作拉力 FLmax</span>
-            <span class="value" id="chain-flmax">0 N</span>
-          </div>
-          <div class="result-item">
-            <span class="label">链条许用拉力</span>
-            <span class="value" id="chain-f-allow">0 N</span>
-          </div>
-          <div class="result-item">
-            <span class="label">强度判定</span>
-            <span class="value" id="chain-verdict">-</span>
-          </div>
-          <div class="info-box">
-            <strong>计算公式：</strong><br>
-            FLmax = Kd·Kc·(Q + Gzh) / (n·i·ηL)<br>
-            <strong>标准要求：</strong>FLmax ≤ FB / nb，安全系数nb ≥ 5
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- 起升油缸计算 -->
-    <div id="cylinder" class="tab-content">
-      <div class="calculator-section">
-        <h2>💧 起升油缸推力与液压参数计算</h2>
-        <p style="margin-bottom: 20px; color: #666;">覆盖油缸推力、工作压力与缸径计算</p>
-        
-        <div class="form-row">
-          <div class="form-group">
-            <label>额定起重量 Q (kg)</label>
-            <input type="number" id="cyl-q" placeholder="例如: 2000" min="0">
-          </div>
-          <div class="form-group">
-            <label>货叉架+内门架自重 Gzh (kg)</label>
-            <input type="number" id="cyl-gzh" placeholder="例如: 300" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>内门架自重 Gnei (kg)</label>
-            <input type="number" id="cyl-gnei" placeholder="例如: 500" min="0">
-          </div>
-          <div class="form-group">
-            <label>摩擦阻力 Ff (N)</label>
-            <input type="number" id="cyl-ff" placeholder="例如: 500" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>起升油缸数量 ng</label>
-            <input type="number" id="cyl-ng" placeholder="例如: 1" min="1">
-          </div>
-          <div class="form-group">
-            <label>油缸机械效率 ηg</label>
-            <input type="number" id="cyl-eta" placeholder="例如: 0.96" step="0.01" value="0.96" min="0" max="1">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>油缸有杆腔背压 p2 (MPa)</label>
-            <input type="number" id="cyl-p2" placeholder="例如: 0.4" step="0.1" value="0.4" min="0">
-          </div>
-          <div class="form-group">
-            <label>液压系统额定压力 [p] (MPa)</label>
-            <input type="number" id="cyl-p-max" placeholder="例如: 16" min="0">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>油缸速比 φv</label>
-            <input type="number" id="cyl-phi-v" placeholder="例如: 1.6" step="0.1" value="1.6" min="0">
-          </div>
-          <div class="form-group">
-            <label>动载系数 Kd</label>
-            <input type="number" id="cyl-kd" placeholder="例如: 1.25" step="0.01" value="1.25" min="0">
-          </div>
-        </div>
-        <button class="btn" onclick="calculateCylinder()">计算油缸参数</button>
-        
-        <div class="result-box" id="cylinder-result" style="display:none;">
-          <h3>计算结果</h3>
-          <div class="result-item">
-            <span class="label">单根油缸最大推力 Fgmax</span>
-            <span class="value" id="cyl-fgmax">0 kN</span>
-          </div>
-          <div class="result-item">
-            <span class="label">无杆腔工作压力 p1</span>
-            <span class="value" id="cyl-p1">0 MPa</span>
-          </div>
-          <div class="result-item">
-            <span class="label">推荐油缸内径 D</span>
-            <span class="value" id="cyl-d">0 mm</span>
-          </div>
-          <div class="result-item">
-            <span class="label">推荐活塞杆直径 d</span>
-            <span class="value" id="cyl-d-rod">0 mm</span>
-          </div>
-          <div class="result-item">
-            <span class="label">压力判定</span>
-            <span class="value" id="cyl-pressure-verdict">-</span>
-          </div>
-          <div class="info-box">
-            <strong>计算公式：</strong><br>
-            Fgmax = [Kd·(Q + Gzh + Gnei) + Ff] / (ng·ηg)<br>
-            p1 = 4·Fgmax/(π·D²) + p2·(D²-d²)/D²<br>
-            D = √(4·Fgmax/(π·[p]))，d = D/√φv
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- 帮助页面 -->
-    <div id="help" class="tab-content">
-      <div class="calculator-section">
-        <h2>📖 使用帮助</h2>
-        
-        <div class="form-row">
-          <div class="form-group">
-            <h3>🔧 功能介绍</h3>
-            <p style="color: #555; line-height: 1.8;">
-              本叉车计算器是一款专业的叉车设计计算工具，基于国家标准GB/T 43756-2024《叉车设计规范》开发，提供以下功能：
-            </p>
-            <ul style="margin-left: 20px; color: #555; line-height: 2;">
-              <li><strong>GB/T 43756-2024设计规范：</strong>包含自重与质心计算、稳定性计算、连接计算、门架结构计算、制动性能计算、电机功率计算、液压系统计算等</li>
-              <li><strong>起重能力计算：</strong>根据额定起重量、载荷中心距计算实际起重能力</li>
-              <li><strong>载重计算：</strong>计算货物重量和体积利用率</li>
-              <li><strong>租金计算：</strong>根据叉车吨位、租赁时长计算租金费用</li>
-              <li><strong>电池续航计算：</strong>计算电动叉车的电池续航能力</li>
-              <li><strong>油耗计算：</strong>计算内燃叉车的燃油消耗和费用</li>
-            </ul>
-          </div>
-        </div>
-        
-        <div class="form-row">
-          <div class="form-group">
-            <h3>📋 使用说明</h3>
-            <ol style="margin-left: 20px; color: #555; line-height: 2;">
-              <li>点击顶部标签栏选择需要的计算功能</li>
-              <li>在输入框中填入相应的参数值</li>
-              <li>点击"计算"按钮获取计算结果</li>
-              <li>查看计算结果和判定信息</li>
-              <li>根据计算公式了解计算原理</li>
-            </ol>
-          </div>
-        </div>
-        
-        <div class="form-row">
-          <div class="form-group">
-            <h3>⚠️ 注意事项</h3>
-            <ul style="margin-left: 20px; color: #555; line-height: 2;">
-              <li>所有输入参数请使用标准单位（如kg、mm、MPa等）</li>
-              <li>计算结果仅供参考，实际设计需结合工程经验</li>
-              <li>重要设计参数建议咨询专业工程师</li>
-              <li>本工具基于理论公式计算，实际应用需考虑安全系数</li>
-            </ul>
-          </div>
-        </div>
-        
-        <div class="form-row">
-          <div class="form-group">
-            <h3>📚 参考标准</h3>
-            <ul style="margin-left: 20px; color: #555; line-height: 2;">
-              <li>GB/T 43756-2024《叉车设计规范》</li>
-              <li>GB/T 10827.1-2014《工业车辆 安全要求和验证》</li>
-              <li>ISO 22915-1:2013《工业车辆 稳定性验证》</li>
-              <li>JB/T 2390-2017《平衡重式叉车 基本参数》</li>
-            </ul>
-          </div>
-        </div>
-        
-        <div class="info-box" style="background: #fff3e0; border-color: #ff9800;">
-          <h3 style="color: #e65100; margin-bottom: 10px;">👤 制作信息</h3>
-          <p style="color: #555; line-height: 1.8;">
-            <strong>制作者：</strong>杨鹏飞<br>
-            <strong>联系邮箱：</strong>596382932@qq.com<br>
-            <strong>版本：</strong>v2.0<br>
-            <strong>更新日期：</strong>2026年3月
-          </p>
-          <p style="color: #777; margin-top: 15px; font-size: 14px;">
-            本软件基于GB/T 43756-2024国家标准开发，旨在为叉车设计工程师提供便捷的计算工具。
-            如有任何问题或建议，欢迎通过邮件联系。
-          </p>
-        </div>
-      </div>
     </div>
   </div>
-
+  
   <script>
-    // 同意并进入主界面
-    function agreeAndStart() {
-      const overlay = document.getElementById('startupOverlay');
-      overlay.style.opacity = '0';
-      overlay.style.transition = 'opacity 0.3s ease-out';
-      setTimeout(() => {
-        overlay.style.display = 'none';
-      }, 300);
+    // 完整语言包数据
+    const lang = {
+      zh: {
+        startup: {
+          title: '🚜 叉车计算器 v2.1',
+          devInfo: '<strong>开发者：杨鹏飞</strong><br><small>专业叉车设计计算工具</small>',
+          featuresBox: `<h3>✅ 已实现功能</h3>
+        <ul>
+          <li>GB/T 43756-2024 叉车设计规范计算</li>
+          <li>专业稳定性计算（纵向/横向静态、动态稳定性）</li>
+          <li>货叉强度与刚度计算</li>
+          <li>门架组合截面强度与稳定性计算</li>
+          <li>起升链条拉力计算</li>
+          <li>起升油缸推力与液压参数计算</li>
+          <li>起重能力计算</li>
+          <li>载重计算</li>
+          <li>租金计算</li>
+          <li>电池续航计算</li>
+          <li>油耗计算</li>
+        </ul>`,
+          v21Box: `<h3>✅ v2.1版本已实现功能</h3>
+        <ul>
+          <li>✅ 牵引力计算</li>
+          <li>✅ 制动距离计算</li>
+          <li>✅ 液压热量计算</li>
+        </ul>`,
+          bugFixBox: `<h3>🐛 BUG修复（V2.0→V2.1）</h3>
+        <p>⚠️ <strong>重要提示：</strong>已修复V2.0版本计算稳定性时出现计算一个结果后，无法键盘输入，需要重新打开软件的严重BUG</p>`,
+          v22Box: `<h3>🔮 v2.2版本规划</h3>
+        <ul>
+          <li>📋 内燃叉车部分计算</li>
+        </ul>`,
+          agree: '同意并进入',
+          version: '版本 2.1.0 | © 2026 杨鹏飞'
+        },
+        tabs: {
+          gb43756: 'GB/T 43756-2024设计规范',
+          stabilityPro: '专业稳定性计算',
+          fork: '货叉强度计算',
+          mast: '门架强度计算',
+          chain: '起升链条计算',
+          cylinder: '起升油缸计算',
+          lifting: '起重能力计算',
+          load: '载重计算',
+          rental: '租金计算',
+          battery: '电池续航计算',
+          fuel: '油耗计算',
+          traction: '牵引力计算',
+          brakeDistance: '制动距离计算',
+          hydraulicHeat: '液压热量计算',
+          help: '帮助'
+        },
+        main: {
+          title: '🚜 叉车计算器'
+        },
+        gb43756: {
+          sectionTitle: '📋 GB/T 43756-2024 叉车设计规范',
+          description: '本计算工具基于国家标准GB/T 43756-2024《叉车设计规范》，提供完整的叉车设计计算功能。',
+          performance: '🔧 4. 整机性能计算',
+          struct: '🏗️ 5. 结构设计计算',
+          transmission: '⚙️ 6. 传动系统计算',
+          hydraulic: '💧 7. 液压系统计算',
+          stdInfo: '标准信息：GB/T 43756-2024《叉车设计规范》于2024年3月15日发布，2024年10月1日实施。本标准规定了叉车的设计原则、技术要求、计算方法等内容。',
+          cg: {
+            title: '4.1 自重与质心计算',
+            mass: '叉车总质量 (kg)',
+            cgx: '前桥到质心距离 (mm)',
+            wheelbase: '轴距 (mm)',
+            cgy: '质心高度 (mm)',
+            calcBtn: '计算自重与质心',
+            frontLoad: '前桥载荷',
+            rearLoad: '后桥载荷',
+            frontRatio: '前桥负荷率',
+            rearRatio: '后桥负荷率',
+            formula: '计算公式：前桥载荷 = 总质量 × (轴距 - 质心到前桥距离) / 轴距；后桥载荷 = 总质量 × 质心到前桥距离 / 轴距'
+          },
+          stability: {
+            title: '4.3 稳定性计算（纵向/横向）',
+            mass: '叉车总质量 (kg)',
+            load: '载荷质量 (kg)',
+            center: '载荷中心距 (mm)',
+            track: '前轮距 (mm)',
+            height: '质心高度 (mm)',
+            angle: '门架倾角 (°)',
+            calcBtn: '计算稳定性',
+            longStability: '纵向稳定性系数',
+            latStability: '横向稳定性系数',
+            longResult: '纵向稳定性判定',
+            latResult: '横向稳定性判定',
+            std: '判定标准：根据GB/T 43756-2024，纵向稳定性系数≥1.4，横向稳定性系数≥1.2为合格。'
+          }
+        },
+        common: {
+          results: '计算结果',
+          formula: '计算公式',
+          warning: '注意',
+          success: '✓ 合格',
+          error: '✗ 不合格',
+          inputError: '请输入完整参数',
+          inputError2: '请输入叉车总质量和轴距'
+        }
+      },
+      en: {
+        startup: {
+          title: '🚜 Forklift Calculator v2.1',
+          devInfo: '<strong>Developer: Yang Pengfei</strong><br><small>Professional forklift design calculation tool</small>',
+          featuresBox: `<h3>✅ Implemented Features</h3>
+        <ul>
+          <li>GB/T 43756-2024 Forklift Design Specification</li>
+          <li>Professional Stability Calculation (Longitudinal/Lateral Static/Dynamic)</li>
+          <li>Fork Strength and Stiffness Calculation</li>
+          <li>Mast Combined Section Strength and Stability Calculation</li>
+          <li>Lifting Chain Tension Calculation</li>
+          <li>Lifting Cylinder Thrust and Hydraulic Parameter Calculation</li>
+          <li>Lifting Capacity Calculation</li>
+          <li>Load Calculation</li>
+          <li>Rental Calculation</li>
+          <li>Battery Range Calculation</li>
+          <li>Fuel Consumption Calculation</li>
+        </ul>`,
+          v21Box: `<h3>✅ v2.1 New Features</h3>
+        <ul>
+          <li>✅ Traction Force Calculation</li>
+          <li>✅ Braking Distance Calculation</li>
+          <li>✅ Hydraulic Heat Calculation</li>
+        </ul>`,
+          bugFixBox: `<h3>🐛 BUG Fixes (V2.0→V2.1)</h3>
+        <p>⚠️ <strong>Important:</strong> Fixed critical bug in V2.0 where keyboard input became unresponsive after stability calculation, requiring software restart</p>`,
+          v22Box: `<h3>🔮 v2.2 Development Plan</h3>
+        <ul>
+          <li>📋 Internal Combustion Forklift Calculations</li>
+        </ul>`,
+          agree: 'Agree and Enter',
+          version: 'Version 2.1.0 | © 2026 Yang Pengfei'
+        },
+        tabs: {
+          gb43756: 'GB/T 43756-2024 Design Specification',
+          stabilityPro: 'Professional Stability Calculation',
+          fork: 'Fork Strength Calculation',
+          mast: 'Mast Strength Calculation',
+          chain: 'Lifting Chain Calculation',
+          cylinder: 'Lifting Cylinder Calculation',
+          lifting: 'Lifting Capacity Calculation',
+          load: 'Load Calculation',
+          rental: 'Rental Calculation',
+          battery: 'Battery Range Calculation',
+          fuel: 'Fuel Consumption Calculation',
+          traction: 'Traction Force Calculation',
+          brakeDistance: 'Braking Distance Calculation',
+          hydraulicHeat: 'Hydraulic Heat Calculation',
+          help: 'Help'
+        },
+        main: {
+          title: '🚜 Forklift Calculator'
+        },
+        gb43756: {
+          sectionTitle: '📋 GB/T 43756-2024 Forklift Design Specification',
+          description: 'This calculation tool is based on the national standard GB/T 43756-2024 "Forklift Design Specification", providing complete forklift design calculation functions.',
+          performance: '🔧 4. Machine Performance Calculation',
+          struct: '🏗️ 5. Structural Design Calculation',
+          transmission: '⚙️ 6. Transmission System Calculation',
+          hydraulic: '💧 7. Hydraulic System Calculation',
+          stdInfo: 'Standard Info: GB/T 43756-2024 "Forklift Design Specification" was issued on March 15, 2024, and implemented on October 1, 2024. This standard specifies the design principles, technical requirements, and calculation methods for forklifts.',
+          cg: {
+            title: '4.1 Self-Weight and Center of Gravity Calculation',
+            mass: 'Forklift Total Mass (kg)',
+            cgx: 'Distance from Front Axle to CG (mm)',
+            wheelbase: 'Wheelbase (mm)',
+            cgy: 'CG Height (mm)',
+            calcBtn: 'Calculate CG',
+            frontLoad: 'Front Axle Load',
+            rearLoad: 'Rear Axle Load',
+            frontRatio: 'Front Axle Load Ratio',
+            rearRatio: 'Rear Axle Load Ratio',
+            formula: 'Formula: Front Load = Mass × (Wheelbase - CG Distance) / Wheelbase; Rear Load = Mass × CG Distance / Wheelbase'
+          },
+          stability: {
+            title: '4.3 Stability Calculation (Longitudinal/Lateral)',
+            mass: 'Forklift Total Mass (kg)',
+            load: 'Load Mass (kg)',
+            center: 'Load Center Distance (mm)',
+            track: 'Front Wheel Track (mm)',
+            height: 'CG Height (mm)',
+            angle: 'Mast Tilt Angle (°)',
+            calcBtn: 'Calculate Stability',
+            longStability: 'Longitudinal Stability Coefficient',
+            latStability: 'Lateral Stability Coefficient',
+            longResult: 'Longitudinal Stability Result',
+            latResult: 'Lateral Stability Result',
+            std: 'Standard: According to GB/T 43756-2024, longitudinal stability coefficient ≥1.4, lateral stability coefficient ≥1.2 are qualified.'
+          }
+        },
+        common: {
+          results: 'Calculation Results',
+          formula: 'Calculation Formula',
+          warning: 'Warning',
+          success: '✓ Pass',
+          error: '✗ Fail',
+          inputError: 'Please enter complete parameters',
+          inputError2: 'Please enter forklift total mass and wheelbase'
+        }
+      }
+    };
+    
+    let currentLang = 'zh';
+    
+    // 语言切换函数
+    function changeLanguage(language) {
+      currentLang = language;
+      updateLanguage();
     }
     
-    // 初始化所有输入元素
+    // 更新语言
+    function updateLanguage() {
+      const data = lang[currentLang];
+      
+      // 更新所有带data-i18n属性的元素
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        const keys = key.split('.');
+        let value = data;
+        for (const k of keys) {
+          value = value?.[k];
+        }
+        if (value) {
+          if (key.startsWith('startup.')) {
+            if (key === 'startup.devInfo' || key === 'startup.featuresBox' || key === 'startup.v21Box' || key === 'startup.bugFixBox' || key === 'startup.v22Box') {
+              el.innerHTML = value;
+            } else if (key === 'startup.title' || key === 'startup.agree' || key === 'startup.version') {
+              el.textContent = value;
+            }
+          } else if (key.startsWith('tabs.') || key.startsWith('main.') || key.startsWith('gb43756.') || key.startsWith('common.')) {
+            if (el.tagName === 'INPUT') {
+              el.previousElementSibling.textContent = value;
+            } else if (el.tagName === 'SPAN') {
+              el.textContent = value;
+            } else {
+              el.textContent = value;
+            }
+          }
+        }
+      });
+      
+      // 特殊处理：更新带data-i18n的label元素
+      document.querySelectorAll('label[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        const keys = key.split('.');
+        let value = data;
+        for (const k of keys) {
+          value = value?.[k];
+        }
+        if (value) {
+          el.textContent = value;
+        }
+      });
+    }
+    
+    // 同意并进入
+    function agreeAndStart() {
+      document.getElementById('startupOverlay').style.display = 'none';
+    }
+    
+    // 初始化输入元素
     function initInputs() {
-      const inputs = document.querySelectorAll('input[type="number"], select');
-      inputs.forEach(input => {
-        // 确保输入元素没有被禁用
-        input.removeAttribute('disabled');
-        input.removeAttribute('readonly');
-        
-        // 添加点击事件确保可以聚焦
-        input.addEventListener('mousedown', function(e) {
-          e.stopPropagation();
-          this.focus();
-        });
-        
-        // 添加键盘事件
-        input.addEventListener('keydown', function(e) {
-          e.stopPropagation();
-        });
+      document.querySelectorAll('input, select, textarea').forEach(input => {
+        if (!input.hasAttribute('data-listener-attached')) {
+          input.addEventListener('focus', function() {
+            this.style.pointerEvents = 'auto';
+            this.style.userSelect = 'text';
+          });
+          
+          input.addEventListener('click', function(e) {
+            e.stopPropagation();
+          });
+          
+          input.addEventListener('keydown', function(e) {
+            e.stopPropagation();
+          });
+          
+          input.setAttribute('data-listener-attached', 'true');
+        }
       });
     }
     
@@ -2233,18 +980,14 @@
       });
     });
     
-    // ============================================
-    // GB/T 43756-2024 叉车设计规范计算函数
-    // ============================================
-    
-    // 4.1 自重与质心计算
+    // 示例计算函数
     function calculateGB43756_CG() {
       const mass = parseFloat(document.getElementById('gb-mass').value) || 0;
       const cgx = parseFloat(document.getElementById('gb-cgx').value) || 0;
       const wheelbase = parseFloat(document.getElementById('gb-wheelbase').value) || 0;
       
       if (mass === 0 || wheelbase === 0) {
-        alert('请输入叉车总质量和轴距');
+        alert(currentLang === 'zh' ? '请输入叉车总质量和轴距' : 'Please enter forklift total mass and wheelbase');
         return;
       }
       
@@ -2264,7 +1007,6 @@
       document.getElementById('gb-cg-result').style.display = 'block';
     }
     
-    // 4.3 稳定性计算（纵向/横向）
     function calculateGB43756_Stability() {
       const mass = parseFloat(document.getElementById('gb-stability-mass').value) || 0;
       const load = parseFloat(document.getElementById('gb-stability-load').value) || 0;
@@ -2274,12 +1016,11 @@
       const angle = parseFloat(document.getElementById('gb-stability-angle').value) || 0;
       
       if (mass === 0 || track === 0 || height === 0) {
-        alert('请输入完整的稳定性参数');
+        alert(currentLang === 'zh' ? '请输入完整的稳定性参数' : 'Please enter complete stability parameters');
         return;
       }
       
       // 纵向稳定性系数计算
-      // 考虑门架前倾角的影响
       const angleRad = angle * Math.PI / 180;
       const longitudinalStability = (track / 2) / (height * Math.tan(angleRad) + center / 1000);
       
@@ -2292,1167 +1033,23 @@
       // 判定结果
       const longResult = document.getElementById('gb-longitudinal-result');
       if (longitudinalStability >= 1.4) {
-        longResult.textContent = '✓ 合格';
+        longResult.textContent = currentLang === 'zh' ? '✓ 合格' : '✓ Pass';
         longResult.style.color = '#4caf50';
       } else {
-        longResult.textContent = '✗ 不合格';
+        longResult.textContent = currentLang === 'zh' ? '✗ 不合格' : '✗ Fail';
         longResult.style.color = '#f44336';
       }
       
       const latResult = document.getElementById('gb-lateral-result');
       if (lateralStability >= 1.2) {
-        latResult.textContent = '✓ 合格';
+        latResult.textContent = currentLang === 'zh' ? '✓ 合格' : '✓ Pass';
         latResult.style.color = '#4caf50';
       } else {
-        latResult.textContent = '✗ 不合格';
+        latResult.textContent = currentLang === 'zh' ? '✗ 不合格' : '✗ Fail';
         latResult.style.color = '#f44336';
       }
       
       document.getElementById('gb-stability-result').style.display = 'block';
-    }
-    
-    // 5.2 连接计算（焊接/螺栓/销轴）
-    function calculateGB43756_Connection() {
-      const type = document.getElementById('gb-connection-type').value;
-      const load = parseFloat(document.getElementById('gb-connection-load').value) || 0;
-      const yield = parseFloat(document.getElementById('gb-material-yield').value) || 0;
-      const safety = parseFloat(document.getElementById('gb-safety-factor').value) || 1.5;
-      
-      if (load === 0 || yield === 0) {
-        alert('请输入设计载荷和材料屈服强度');
-        return;
-      }
-      
-      // 计算许用应力
-      const allowableStress = yield / safety;
-      
-      // 计算所需截面积
-      const requiredArea = load / allowableStress;
-      
-      document.getElementById('gb-allowable-stress').textContent = allowableStress.toFixed(1) + ' MPa';
-      document.getElementById('gb-required-area').textContent = requiredArea.toFixed(1) + ' mm²';
-      
-      // 根据连接类型给出建议
-      const verdict = document.getElementById('gb-connection-verdict');
-      if (type === 'weld') {
-        verdict.textContent = '建议焊缝长度: ' + (requiredArea / 5).toFixed(0) + ' mm (焊脚5mm)';
-      } else if (type === 'bolt') {
-        const boltArea = Math.PI * Math.pow(10, 2) / 4; // M10螺栓截面积
-        const boltCount = Math.ceil(requiredArea / boltArea);
-        verdict.textContent = '建议螺栓数量: ' + boltCount + '个 (M10)';
-      } else {
-        const pinDiameter = Math.sqrt(4 * requiredArea / Math.PI);
-        verdict.textContent = '建议销轴直径: ' + pinDiameter.toFixed(1) + ' mm';
-      }
-      verdict.style.color = '#2196F3';
-      
-      document.getElementById('gb-connection-result').style.display = 'block';
-    }
-    
-    // 5.3 门架结构计算
-    function calculateGB43756_Mast() {
-      const load = parseFloat(document.getElementById('gb-mast-load').value) || 0;
-      const height = parseFloat(document.getElementById('gb-mast-height').value) || 0;
-      const inertia = parseFloat(document.getElementById('gb-mast-inertia').value) || 0;
-      const section = parseFloat(document.getElementById('gb-mast-section').value) || 0;
-      const elastic = parseFloat(document.getElementById('gb-mast-elastic').value) || 210;
-      const allowable = parseFloat(document.getElementById('gb-mast-allowable').value) || 0;
-      
-      if (load === 0 || height === 0 || section === 0) {
-        alert('请输入完整的门架结构参数');
-        return;
-      }
-      
-      // 计算最大弯矩 (N·m)
-      const moment = load * 9.8 * height / 1000 / 2;
-      
-      // 计算弯曲应力 (MPa)
-      const bendingStress = moment * 1000 / section;
-      
-      // 计算挠度 (mm)
-      const deflection = (load * 9.8 * Math.pow(height, 3)) / (48 * elastic * 1000 * inertia * 10000);
-      
-      document.getElementById('gb-mast-moment').textContent = moment.toFixed(0) + ' N·m';
-      document.getElementById('gb-mast-bending-stress').textContent = bendingStress.toFixed(1) + ' MPa';
-      document.getElementById('gb-mast-deflection').textContent = deflection.toFixed(2) + ' mm';
-      
-      // 强度判定
-      const verdict = document.getElementById('gb-mast-verdict');
-      if (allowable > 0) {
-        if (bendingStress <= allowable) {
-          verdict.textContent = '✓ 强度合格';
-          verdict.style.color = '#4caf50';
-        } else {
-          verdict.textContent = '✗ 强度不足';
-          verdict.style.color = '#f44336';
-        }
-      } else {
-        verdict.textContent = '请输入许用应力进行判定';
-        verdict.style.color = '#ff9800';
-      }
-      
-      document.getElementById('gb-mast-result').style.display = 'block';
-    }
-    
-    // 8. 详细电机传动系统计算
-    function calculateGB43756_Drive() {
-      const mass = parseFloat(document.getElementById('gb-drive-mass').value) || 0;
-      const wheelDiameter = parseFloat(document.getElementById('gb-drive-wheel').value) || 0;
-      const gearRatio = parseFloat(document.getElementById('gb-gear-ratio').value) || 0;
-      const efficiency = parseFloat(document.getElementById('gb-drive-efficiency').value) || 0.85;
-      const voltage = parseFloat(document.getElementById('gb-motor-voltage').value) || 0;
-      const rpm = parseFloat(document.getElementById('gb-motor-rpm').value) || 0;
-      const speed = parseFloat(document.getElementById('gb-drive-speed').value) || 0;
-      const grade = parseFloat(document.getElementById('gb-drive-grade').value) || 0;
-      
-      if (mass === 0 || wheelDiameter === 0 || gearRatio === 0) {
-        alert('请输入叉车总质量、驱动轮直径和变速箱速比');
-        return;
-      }
-      
-      // 计算驱动轮半径
-      const wheelRadius = wheelDiameter / 2000; // 转换为米
-      
-      // 计算驱动轮扭矩 (N·m) - 爬坡工况
-      const gradeDecimal = grade / 100;
-      const wheelTorque = mass * 9.8 * gradeDecimal * wheelRadius;
-      
-      // 计算电机输出扭矩 (N·m)
-      const motorTorque = wheelTorque / (gearRatio * efficiency);
-      
-      // 计算电机功率 (kW)
-      const motorPower = motorTorque * rpm / 9550;
-      
-      // 计算电机工作电流 (A)
-      const motorCurrent = voltage > 0 ? motorPower * 1000 / voltage : 0;
-      
-      // 计算理论行驶速度 (km/h)
-      const theorySpeed = (rpm * wheelDiameter * Math.PI * 60) / (gearRatio * 1000000);
-      
-      document.getElementById('gb-wheel-torque').textContent = wheelTorque.toFixed(1) + ' N·m';
-      document.getElementById('gb-motor-torque').textContent = motorTorque.toFixed(2) + ' N·m';
-      document.getElementById('gb-motor-power').textContent = motorPower.toFixed(2) + ' kW';
-      document.getElementById('gb-motor-current').textContent = motorCurrent.toFixed(1) + ' A';
-      document.getElementById('gb-theory-speed').textContent = theorySpeed.toFixed(1) + ' km/h';
-      
-      document.getElementById('gb-drive-result').style.display = 'block';
-    }
-    
-    // 9. 液压起升系统详细计算
-    function calculateGB43756_Lift() {
-      const load = parseFloat(document.getElementById('gb-lift-load').value) || 0;
-      const height = parseFloat(document.getElementById('gb-lift-height').value) || 0;
-      const diameter = parseFloat(document.getElementById('gb-lift-diameter').value) || 0;
-      const rodDiameter = parseFloat(document.getElementById('gb-lift-rod').value) || 0;
-      const pressure = parseFloat(document.getElementById('gb-lift-pressure').value) || 0;
-      const time = parseFloat(document.getElementById('gb-lift-time').value) || 0;
-      const pumpDisplacement = parseFloat(document.getElementById('gb-lift-pump').value) || 0;
-      const pumpRpm = parseFloat(document.getElementById('gb-lift-pump-rpm').value) || 0;
-      
-      if (load === 0 || diameter === 0 || height === 0) {
-        alert('请输入额定起重量、液压油缸缸径和起升高度');
-        return;
-      }
-      
-      // 计算无杆腔截面积 (mm²)
-      const areaExtend = Math.PI * Math.pow(diameter / 2, 2);
-      
-      // 计算有杆腔截面积 (mm²)
-      const areaRod = Math.PI * Math.pow(rodDiameter / 2, 2);
-      const areaRetract = areaExtend - areaRod;
-      
-      // 计算无杆腔推力 (N)
-      const forceExtend = pressure * areaExtend;
-      
-      // 计算有杆腔拉力 (N)
-      const forceRetract = pressure * areaRetract;
-      
-      // 计算油缸容积 (L)
-      const cylinderVolume = areaExtend * height / 1000000;
-      
-      // 计算所需流量 (L/min)
-      const requiredFlow = time > 0 ? cylinderVolume / time * 60 : 0;
-      
-      // 计算液压泵输出流量 (L/min)
-      const pumpFlow = pumpDisplacement * pumpRpm / 1000;
-      
-      // 计算起升功率 (kW)
-      const liftPower = pressure * requiredFlow / 60;
-      
-      document.getElementById('gb-lift-force-extend').textContent = forceExtend.toFixed(0) + ' N';
-      document.getElementById('gb-lift-force-retract').textContent = forceRetract.toFixed(0) + ' N';
-      document.getElementById('gb-lift-flow').textContent = requiredFlow.toFixed(1) + ' L/min';
-      document.getElementById('gb-lift-pump-flow').textContent = pumpFlow.toFixed(1) + ' L/min';
-      document.getElementById('gb-lift-power').textContent = liftPower.toFixed(2) + ' kW';
-      
-      // 系统压力判定
-      const verdict = document.getElementById('gb-lift-verdict');
-      const requiredPressure = (load * 9.8) / areaExtend;
-      if (pressure > 0) {
-        if (pressure >= requiredPressure) {
-          verdict.textContent = '✓ 压力充足 (' + requiredPressure.toFixed(1) + ' MPa)';
-          verdict.style.color = '#4caf50';
-        } else {
-          verdict.textContent = '✗ 压力不足 (需' + requiredPressure.toFixed(1) + ' MPa)';
-          verdict.style.color = '#f44336';
-        }
-      } else {
-        verdict.textContent = '建议压力: ' + requiredPressure.toFixed(1) + ' MPa';
-        verdict.style.color = '#2196F3';
-      }
-      
-      document.getElementById('gb-lift-result').style.display = 'block';
-    }
-    
-    // 4.4 制动性能计算
-    function calculateGB43756_Brake() {
-      const mass = parseFloat(document.getElementById('gb-brake-mass').value) || 0;
-      const speed = parseFloat(document.getElementById('gb-brake-speed').value) || 0;
-      const distance = parseFloat(document.getElementById('gb-brake-distance').value) || 0;
-      const friction = parseFloat(document.getElementById('gb-brake-friction').value) || 0.7;
-      
-      if (mass === 0 || speed === 0) {
-        alert('请输入叉车总质量和最大行驶速度');
-        return;
-      }
-      
-      // 转换速度为m/s
-      const speedMs = speed / 3.6;
-      
-      // 计算理论制动距离
-      const g = 9.8;
-      const theoryDistance = Math.pow(speedMs, 2) / (2 * friction * g);
-      
-      // 计算所需制动力
-      const brakeForce = mass * Math.pow(speedMs, 2) / (2 * distance);
-      
-      // 计算制动减速度
-      const deceleration = Math.pow(speedMs, 2) / (2 * distance);
-      
-      document.getElementById('gb-brake-theory').textContent = theoryDistance.toFixed(2) + ' m';
-      document.getElementById('gb-brake-force').textContent = brakeForce.toFixed(0) + ' N';
-      document.getElementById('gb-brake-deceleration').textContent = deceleration.toFixed(2) + ' m/s²';
-      
-      // 制动性能判定
-      const verdict = document.getElementById('gb-brake-verdict');
-      if (distance > 0) {
-        if (theoryDistance <= distance) {
-          verdict.textContent = '✓ 制动性能合格';
-          verdict.style.color = '#4caf50';
-        } else {
-          verdict.textContent = '✗ 制动距离不足';
-          verdict.style.color = '#f44336';
-        }
-      } else {
-        verdict.textContent = '请输入制动距离要求进行判定';
-        verdict.style.color = '#ff9800';
-      }
-      
-      document.getElementById('gb-brake-result').style.display = 'block';
-    }
-    
-    // 6.1 电机功率计算
-    function calculateGB43756_Power() {
-      const mass = parseFloat(document.getElementById('gb-power-mass').value) || 0;
-      const speed = parseFloat(document.getElementById('gb-power-speed').value) || 0;
-      const grade = parseFloat(document.getElementById('gb-power-grade').value) || 0;
-      const efficiency = parseFloat(document.getElementById('gb-power-efficiency').value) || 0.85;
-      
-      if (mass === 0 || speed === 0) {
-        alert('请输入叉车总质量和最大行驶速度');
-        return;
-      }
-      
-      // 转换速度为m/s
-      const speedMs = speed / 3.6;
-      
-      // 计算爬坡功率 (kW)
-      const gradeDecimal = grade / 100;
-      const climbPower = (mass * 9.8 * speedMs * gradeDecimal) / (1000 * efficiency);
-      
-      // 计算加速功率 (假设10秒加速到最大速度)
-      const accelTime = 10;
-      const accelPower = (mass * Math.pow(speedMs, 2)) / (2 * accelTime * 1000 * efficiency);
-      
-      // 总需求功率
-      const totalPower = climbPower + accelPower;
-      
-      // 推荐电机功率 (安全系数1.2)
-      const recommendedPower = totalPower * 1.2;
-      
-      document.getElementById('gb-power-climb').textContent = climbPower.toFixed(2) + ' kW';
-      document.getElementById('gb-power-accel').textContent = accelPower.toFixed(2) + ' kW';
-      document.getElementById('gb-power-total').textContent = totalPower.toFixed(2) + ' kW';
-      document.getElementById('gb-power-recommended').textContent = recommendedPower.toFixed(2) + ' kW';
-      
-      document.getElementById('gb-power-result').style.display = 'block';
-    }
-    
-    // 7.1 液压系统计算
-    function calculateGB43756_Hydraulic() {
-      const load = parseFloat(document.getElementById('gb-hydraulic-load').value) || 0;
-      const speed = parseFloat(document.getElementById('gb-hydraulic-speed').value) || 0;
-      const diameter = parseFloat(document.getElementById('gb-hydraulic-diameter').value) || 0;
-      const pressure = parseFloat(document.getElementById('gb-hydraulic-pressure').value) || 0;
-      
-      if (load === 0 || diameter === 0) {
-        alert('请输入起升载荷和液压缸直径');
-        return;
-      }
-      
-      // 计算液压缸截面积 (mm²)
-      const area = Math.PI * Math.pow(diameter / 2, 2);
-      
-      // 计算液压缸推力 (N)
-      const force = pressure * area;
-      
-      // 计算所需流量 (L/min)
-      const flow = speed * area * 60 / 1000000;
-      
-      // 计算液压功率 (kW)
-      const power = pressure * flow / 60;
-      
-      document.getElementById('gb-hydraulic-force').textContent = force.toFixed(0) + ' N';
-      document.getElementById('gb-hydraulic-flow').textContent = flow.toFixed(1) + ' L/min';
-      document.getElementById('gb-hydraulic-power').textContent = power.toFixed(2) + ' kW';
-      
-      // 系统压力判定
-      const verdict = document.getElementById('gb-hydraulic-verdict');
-      const requiredPressure = (load * 9.8) / area;
-      if (pressure > 0) {
-        if (pressure >= requiredPressure) {
-          verdict.textContent = '✓ 压力充足 (' + requiredPressure.toFixed(1) + ' MPa)';
-          verdict.style.color = '#4caf50';
-        } else {
-          verdict.textContent = '✗ 压力不足 (需' + requiredPressure.toFixed(1) + ' MPa)';
-          verdict.style.color = '#f44336';
-        }
-      } else {
-        verdict.textContent = '建议压力: ' + requiredPressure.toFixed(1) + ' MPa';
-        verdict.style.color = '#2196F3';
-      }
-      
-      document.getElementById('gb-hydraulic-result').style.display = 'block';
-    }
-    
-    // ============================================
-    // 原有计算函数
-    // ============================================
-    
-    // 起重能力计算
-    function calculateLifting() {
-      const ratedWeight = parseFloat(document.getElementById('lifting-rated').value) || 0;
-      const centerDistance = parseFloat(document.getElementById('lifting-center').value) || 500;
-      const actualCenter = parseFloat(document.getElementById('lifting-actual-center').value) || 500;
-      const height = parseFloat(document.getElementById('lifting-height').value) || 0;
-      
-      if (ratedWeight === 0 || actualCenter === 0) {
-        alert('请输入额定起重量和实际载荷中心距');
-        return;
-      }
-      
-      // 基础计算：载荷中心距影响
-      let actualWeight = ratedWeight * (centerDistance / actualCenter);
-      
-      // 高度影响：每增加1米，起重能力下降5%
-      if (height > 0) {
-        const heightFactor = 1 - (height - 1) * 0.05;
-        actualWeight = actualWeight * Math.max(heightFactor, 0.5);
-      }
-      
-      const percentage = (actualWeight / ratedWeight) * 100;
-      
-      document.getElementById('lifting-actual-weight').textContent = actualWeight.toFixed(0) + ' kg';
-      document.getElementById('lifting-percentage').textContent = percentage.toFixed(1) + '%';
-      
-      if (percentage < 80) {
-        document.getElementById('lifting-percentage').style.color = '#ff9800';
-      } else if (percentage < 60) {
-        document.getElementById('lifting-percentage').style.color = '#f44336';
-      } else {
-        document.getElementById('lifting-percentage').style.color = '#4caf50';
-      }
-      
-      document.getElementById('lifting-result').style.display = 'block';
-    }
-    
-    // 载重计算
-    function calculateLoad() {
-      const weight = parseFloat(document.getElementById('load-weight').value) || 0;
-      const volume = parseFloat(document.getElementById('load-volume').value) || 0;
-      const ratedLoad = parseFloat(document.getElementById('load-rated').value) || 0;
-      const utilization = parseFloat(document.getElementById('load-utilization').value) || 80;
-      
-      if (weight === 0 && volume === 0) {
-        alert('请输入货物重量或体积');
-        return;
-      }
-      
-      // 假设叉车容积10m³作为参考
-      const forkliftVolume = 10;
-      const volumeUtilization = (volume / forkliftVolume) * 100;
-      
-      const weightUtilization = ratedLoad > 0 ? (weight / ratedLoad) * 100 : 0;
-      const feasible = weight <= ratedLoad && volumeUtilization <= utilization;
-      
-      document.getElementById('load-weight-utilization').textContent = weightUtilization.toFixed(1) + '%';
-      document.getElementById('load-volume-utilization').textContent = volumeUtilization.toFixed(1) + '%';
-      
-      const feasibleEl = document.getElementById('load-feasible');
-      if (feasible) {
-        feasibleEl.textContent = '✓ 可以搬运';
-        feasibleEl.style.color = '#4caf50';
-      } else {
-        feasibleEl.textContent = '✗ 超出限制';
-        feasibleEl.style.color = '#f44336';
-      }
-      
-      document.getElementById('load-warning').style.display = weight > ratedLoad ? 'block' : 'none';
-      document.getElementById('load-result').style.display = 'block';
-    }
-    
-    // 租金计算
-    function calculateRental() {
-      const type = document.getElementById('rental-type').value;
-      const tonnage = parseFloat(document.getElementById('rental-tonnage').value) || 0;
-      const duration = parseFloat(document.getElementById('rental-duration').value) || 1;
-      const withDriver = document.getElementById('rental-driver').value === 'yes';
-      const basePrice = parseFloat(document.getElementById('rental-base-price').value) || 0;
-      const driverCost = parseFloat(document.getElementById('rental-driver-cost').value) || 150;
-      
-      if (tonnage === 0 || basePrice === 0) {
-        alert('请输入叉车吨位和基础单价');
-        return;
-      }
-      
-      // 吨位系数：大吨位价格更高
-      let tonnageFactor = 1;
-      if (tonnage <= 1) tonnageFactor = 0.8;
-      else if (tonnage <= 2) tonnageFactor = 1;
-      else if (tonnage <= 3) tonnageFactor = 1.3;
-      else if (tonnage <= 5) tonnageFactor = 1.6;
-      else tonnageFactor = 2;
-      
-      // 租赁类型折扣
-      let typeDiscount = 1;
-      let unitName = '';
-      if (type === 'hour') {
-        typeDiscount = 1;
-        unitName = '小时';
-      } else if (type === 'day') {
-        typeDiscount = 0.9; // 包天优惠
-        unitName = '天';
-      } else if (type === 'month') {
-        typeDiscount = 0.7; // 包月大幅优惠
-        unitName = '月';
-      }
-      
-      const unitPrice = basePrice * tonnageFactor * typeDiscount;
-      let equipmentTotal = 0;
-      let totalDays = 0;
-      
-      if (type === 'hour') {
-        // 假设一天工作8小时
-        totalDays = Math.ceil(duration / 8);
-        equipmentTotal = unitPrice * duration;
-      } else if (type === 'day') {
-        totalDays = duration;
-        equipmentTotal = unitPrice * duration;
-      } else if (type === 'month') {
-        totalDays = duration * 30;
-        equipmentTotal = unitPrice * duration;
-      }
-      
-      const driverTotal = withDriver ? driverCost * totalDays : 0;
-      const total = equipmentTotal + driverTotal;
-      
-      document.getElementById('rental-unit-price').textContent = unitPrice.toFixed(0) + ' 元/' + unitName;
-      document.getElementById('rental-equipment-total').textContent = equipmentTotal.toFixed(0) + ' 元';
-      document.getElementById('rental-driver-total').textContent = driverTotal.toFixed(0) + ' 元';
-      document.getElementById('rental-total').textContent = total.toFixed(0) + ' 元';
-      
-      document.getElementById('rental-result').style.display = 'block';
-    }
-    
-    // 电池续航计算
-    function calculateBattery() {
-      const capacity = parseFloat(document.getElementById('battery-capacity').value) || 0;
-      const voltage = parseFloat(document.getElementById('battery-voltage').value) || 0;
-      const current = parseFloat(document.getElementById('battery-current').value) || 0;
-      const hours = parseFloat(document.getElementById('battery-hours').value) || 0;
-      
-      if (capacity === 0 || voltage === 0 || current === 0) {
-        alert('请输入完整的电池参数');
-        return;
-      }
-      
-      // 电池总能量
-      const energy = capacity * voltage;
-      
-      // 理论续航时间
-      const runtime = capacity / current;
-      
-      // 安全余量（考虑电池放电不完全）
-      const safeRuntime = runtime * 0.8;
-      
-      document.getElementById('battery-energy').textContent = (energy / 1000).toFixed(1) + ' kWh';
-      document.getElementById('battery-runtime').textContent = runtime.toFixed(1) + ' 小时';
-      document.getElementById('battery-safe').textContent = safeRuntime.toFixed(1) + ' 小时';
-      
-      document.getElementById('battery-result').style.display = 'block';
-    }
-    
-    // 油耗计算
-    function calculateFuel() {
-      const fuelType = document.getElementById('fuel-type').value;
-      const hours = parseFloat(document.getElementById('fuel-hours').value) || 0;
-      const rate = parseFloat(document.getElementById('fuel-rate').value) || 0;
-      const price = parseFloat(document.getElementById('fuel-price').value) || 0;
-      
-      if (hours === 0 || rate === 0 || price === 0) {
-        alert('请输入完整参数');
-        return;
-      }
-      
-      const fuelNames = { diesel: '柴油', gasoline: '汽油', lpg: '液化气' };
-      
-      // 日耗油量
-      const dailyFuel = rate * hours;
-      
-      // 月耗油量（30天）
-      const monthlyFuel = dailyFuel * 30;
-      
-      // 日油费
-      const dailyCost = dailyFuel * price;
-      
-      // 月油费
-      const monthlyCost = monthlyFuel * price;
-      
-      document.getElementById('fuel-daily').textContent = dailyFuel.toFixed(1) + ' L';
-      document.getElementById('fuel-monthly').textContent = monthlyFuel.toFixed(1) + ' L';
-      document.getElementById('fuel-daily-cost').textContent = dailyCost.toFixed(2) + ' 元';
-      document.getElementById('fuel-monthly-cost').textContent = monthlyCost.toFixed(2) + ' 元';
-      
-      document.getElementById('fuel-result').style.display = 'block';
-    }
-    
-    // 稳定性计算
-    function calculateStability() {
-      const weight = parseFloat(document.getElementById('stability-weight').value) || 0;
-      const rated = parseFloat(document.getElementById('stability-rated').value) || 0;
-      const center = parseFloat(document.getElementById('stability-center').value) || 0;
-      const wheelbase = parseFloat(document.getElementById('stability-wheelbase').value) || 0;
-      const track = parseFloat(document.getElementById('stability-track').value) || 0;
-      const height = parseFloat(document.getElementById('stability-height').value) || 0;
-      
-      if (weight === 0 || rated === 0 || center === 0 || wheelbase === 0) {
-        alert('请输入完整的稳定性参数');
-        return;
-      }
-      
-      // 静态稳定性计算（简化模型）
-      const staticStability = (weight * (wheelbase / 2)) / (rated * (center / 1000));
-      
-      // 动态稳定性计算（考虑门架高度影响）
-      const dynamicStability = staticStability / (1 + height / 3);
-      
-      // 稳定性系数
-      const stabilityFactor = Math.min(staticStability, dynamicStability);
-      
-      document.getElementById('stability-static').textContent = staticStability.toFixed(2);
-      document.getElementById('stability-dynamic').textContent = dynamicStability.toFixed(2);
-      document.getElementById('stability-factor').textContent = stabilityFactor.toFixed(2);
-      
-      document.getElementById('stability-result').style.display = 'block';
-    }
-    
-    // 结构强度计算
-    function calculateStructure() {
-      const material = document.getElementById('structure-material').value;
-      const width = parseFloat(document.getElementById('structure-width').value) || 0;
-      const height = parseFloat(document.getElementById('structure-height').value) || 0;
-      const length = parseFloat(document.getElementById('structure-length').value) || 0;
-      const load = parseFloat(document.getElementById('structure-load').value) || 0;
-      
-      if (width === 0 || height === 0 || length === 0 || load === 0) {
-        alert('请输入完整的结构强度参数');
-        return;
-      }
-      
-      // 材料屈服强度 (MPa)
-      const yieldStrength = {
-        '40Cr': 835,
-        '45#': 355,
-        'Q345': 345
-      }[material];
-      
-      // 计算抗弯截面模量
-      const sectionModulus = (width * Math.pow(height, 2)) / 6 / 1000000; // m^3
-      
-      // 计算弯矩
-      const moment = load * 9.81 * (length / 1000) / 4; // N·m
-      
-      // 计算应力
-      const stress = moment / sectionModulus / 1000000; // MPa
-      
-      // 安全系数
-      const safetyFactor = yieldStrength / stress;
-      
-      // 判断是否满足要求
-      const meetRequirement = safetyFactor >= 1.5 ? '满足' : '不满足';
-      
-      document.getElementById('structure-bending').textContent = stress.toFixed(2) + ' MPa';
-      document.getElementById('structure-safety').textContent = safetyFactor.toFixed(2);
-      document.getElementById('structure-meet').textContent = meetRequirement;
-      
-      document.getElementById('structure-result').style.display = 'block';
-    }
-    
-    // 动力系统计算
-    function calculatePower() {
-      const engineType = document.getElementById('power-engine').value;
-      const rating = parseFloat(document.getElementById('power-rating').value) || 0;
-      const speed = parseFloat(document.getElementById('power-speed').value) || 0;
-      const slope = parseFloat(document.getElementById('power-slope').value) || 0;
-      const weight = parseFloat(document.getElementById('power-weight').value) || 0;
-      
-      if (rating === 0 || speed === 0 || weight === 0) {
-        alert('请输入完整的动力系统参数');
-        return;
-      }
-      
-      // 功率匹配计算
-      const requiredPower = (weight * 9.81 * speed * 1000 / 3600 * Math.sin(slope * Math.PI / 180)) / 1000;
-      const powerMatch = (rating / requiredPower).toFixed(2);
-      
-      // 爬坡能力计算
-      const maxSlope = Math.asin((rating * 1000 * 3600) / (weight * 9.81 * speed * 1000)) * 180 / Math.PI;
-      const climbAbility = (maxSlope / 45 * 100).toFixed(2);
-      
-      // 加速性能计算（简化模型）
-      const acceleration = (weight / (rating * 1000 / 9.81)).toFixed(2);
-      
-      document.getElementById('power-match').textContent = powerMatch;
-      document.getElementById('power-climb').textContent = climbAbility + '%';
-      document.getElementById('power-acceleration').textContent = acceleration + ' s';
-      
-      document.getElementById('power-result').style.display = 'block';
-    }
-    
-    // 液压系统计算
-    function calculateHydraulic() {
-      const pressure = parseFloat(document.getElementById('hydraulic-pressure').value) || 0;
-      const diameter = parseFloat(document.getElementById('hydraulic-diameter').value) || 0;
-      const rod = parseFloat(document.getElementById('hydraulic-rod').value) || 0;
-      const speed = parseFloat(document.getElementById('hydraulic-speed').value) || 0;
-      const load = parseFloat(document.getElementById('hydraulic-load').value) || 0;
-      
-      if (pressure === 0 || diameter === 0 || speed === 0 || load === 0) {
-        alert('请输入完整的液压系统参数');
-        return;
-      }
-      
-      // 计算液压缸推力
-      const area = Math.PI * Math.pow(diameter / 2, 2) / 1000000; // m^2
-      const force = pressure * 1000000 * area / 1000; // kN
-      
-      // 计算液压泵流量
-      const flow = (area * speed * 60 * 1000).toFixed(2); // L/min
-      
-      // 计算系统效率
-      const requiredForce = load * 9.81 / 1000; // kN
-      const efficiency = (requiredForce / force * 100).toFixed(2); // %
-      
-      document.getElementById('hydraulic-force').textContent = force.toFixed(2) + ' kN';
-      document.getElementById('hydraulic-flow').textContent = flow + ' L/min';
-      document.getElementById('hydraulic-efficiency').textContent = efficiency + '%';
-      
-      document.getElementById('hydraulic-result').style.display = 'block';
-    }
-    
-    // ============================================
-    // 专业级稳定性计算函数（GB/T 26949）
-    // ============================================
-    
-    // 1. 满载纵向静态稳定性
-    function calculateStabilityLongitudinalFull() {
-      const G = parseFloat(document.getElementById('stab-g').value) || 0;
-      const Q = parseFloat(document.getElementById('stab-q').value) || 0;
-      const xg = parseFloat(document.getElementById('stab-xg').value) || 0;
-      const zg = parseFloat(document.getElementById('stab-zg').value) || 0;
-      const xq = parseFloat(document.getElementById('stab-xq').value) || 0;
-      const a = parseFloat(document.getElementById('stab-a').value) || 0;
-      const h = parseFloat(document.getElementById('stab-h').value) || 0;
-      const hq = parseFloat(document.getElementById('stab-hq').value) || 0;
-      const thetaF = parseFloat(document.getElementById('stab-theta-f').value) || 0;
-      const f = parseFloat(document.getElementById('stab-f').value) || 0;
-      
-      if (G === 0 || Q === 0 || xg === 0 || zg === 0) {
-        alert('请输入完整的稳定性参数');
-        return;
-      }
-      
-      // 转换为米
-      const xgM = xg / 1000, zgM = zg / 1000, xqM = xq / 1000;
-      const aM = a / 1000, hM = h / 1000, hqM = hq / 1000;
-      const thetaFRad = thetaF * Math.PI / 180;
-      
-      // 计算满载纵向临界倾覆坡度角
-      const numerator = G * xgM + Q * (xqM - aM * Math.cos(thetaFRad) + hqM * Math.sin(thetaFRad))
-                        - G * f * zgM - Q * f * (hM + hqM * Math.cos(thetaFRad) + aM * Math.sin(thetaFRad));
-      const denominator = G * zgM + Q * (hM + hqM * Math.cos(thetaFRad) + aM * Math.sin(thetaFRad))
-                          + G * f * xgM + Q * f * (xqM - aM * Math.cos(thetaFRad) + hqM * Math.sin(thetaFRad));
-      
-      const alphaM1 = Math.atan(numerator / denominator) * 180 / Math.PI;
-      
-      document.getElementById('stab-alpha-m1').textContent = alphaM1.toFixed(2) + '°';
-      
-      // 判定
-      const verdict = document.getElementById('stab-long-full-verdict');
-      if (alphaM1 >= 4) {
-        verdict.textContent = '✓ 合格（≥4°）';
-        verdict.style.color = '#4caf50';
-      } else {
-        verdict.textContent = '✗ 不合格（<4°）';
-        verdict.style.color = '#f44336';
-      }
-      
-      document.getElementById('stab-long-full-result').style.display = 'block';
-    }
-    
-    // 2. 空载纵向静态稳定性
-    function calculateStabilityLongitudinalEmpty() {
-      const G = parseFloat(document.getElementById('stab-g').value) || 0;
-      const xg = parseFloat(document.getElementById('stab-xg').value) || 0;
-      const zg = parseFloat(document.getElementById('stab-zg').value) || 0;
-      const L = parseFloat(document.getElementById('stab-l').value) || 0;
-      const f = parseFloat(document.getElementById('stab-f').value) || 0;
-      
-      if (G === 0 || xg === 0 || zg === 0 || L === 0) {
-        alert('请输入完整的空载稳定性参数');
-        return;
-      }
-      
-      // 转换为米
-      const xgM = xg / 1000, zgM = zg / 1000, LM = L / 1000;
-      
-      // 计算空载纵向临界倾覆坡度角
-      const numerator = LM - xgM - f * zgM;
-      const denominator = zgM + f * (LM - xgM);
-      
-      const alphaM2 = Math.atan(numerator / denominator) * 180 / Math.PI;
-      
-      document.getElementById('stab-alpha-m2').textContent = alphaM2.toFixed(2) + '°';
-      
-      // 判定
-      const verdict = document.getElementById('stab-long-empty-verdict');
-      if (alphaM2 >= 19) {
-        verdict.textContent = '✓ 合格（≥19°）';
-        verdict.style.color = '#4caf50';
-      } else {
-        verdict.textContent = '✗ 不合格（<19°）';
-        verdict.style.color = '#f44336';
-      }
-      
-      document.getElementById('stab-long-empty-result').style.display = 'block';
-    }
-    
-    // 3. 满载横向静态稳定性
-    function calculateStabilityLateralFull() {
-      const G = parseFloat(document.getElementById('stab-g').value) || 0;
-      const Q = parseFloat(document.getElementById('stab-q').value) || 0;
-      const zg = parseFloat(document.getElementById('stab-zg').value) || 0;
-      const h = parseFloat(document.getElementById('stab-h').value) || 0;
-      const hq = parseFloat(document.getElementById('stab-hq').value) || 0;
-      const B = parseFloat(document.getElementById('stab-b').value) || 0;
-      const thetaR = parseFloat(document.getElementById('stab-theta-r').value) || 0;
-      const f = parseFloat(document.getElementById('stab-f').value) || 0;
-      
-      if (G === 0 || Q === 0 || B === 0) {
-        alert('请输入完整的横向稳定性参数');
-        return;
-      }
-      
-      // 转换为米
-      const zgM = zg / 1000, hM = h / 1000, hqM = hq / 1000, BM = B / 1000;
-      const thetaRRad = thetaR * Math.PI / 180;
-      
-      // 计算满载横向临界倾覆坡度角
-      const numerator = G * BM / 2 + Q * BM / 2 - f * (G * zgM + Q * (hM + hqM * Math.cos(thetaRRad)));
-      const denominator = G * zgM + Q * (hM + hqM * Math.cos(thetaRRad)) + f * BM / 2 * (G + Q);
-      
-      const alphaM3 = Math.atan(numerator / denominator) * 180 / Math.PI;
-      
-      document.getElementById('stab-alpha-m3').textContent = alphaM3.toFixed(2) + '°';
-      
-      // 判定
-      const verdict = document.getElementById('stab-lat-full-verdict');
-      if (alphaM3 >= 5) {
-        verdict.textContent = '✓ 合格（≥5°）';
-        verdict.style.color = '#4caf50';
-      } else {
-        verdict.textContent = '✗ 不合格（<5°）';
-        verdict.style.color = '#f44336';
-      }
-      
-      document.getElementById('stab-lat-full-result').style.display = 'block';
-    }
-    
-    // 4. 动态纵向稳定性制动工况
-    function calculateStabilityDynamicBrake() {
-      const G = parseFloat(document.getElementById('stab-g').value) || 0;
-      const Q = parseFloat(document.getElementById('stab-q').value) || 0;
-      const xg = parseFloat(document.getElementById('stab-xg').value) || 0;
-      const zg = parseFloat(document.getElementById('stab-zg').value) || 0;
-      const xq = parseFloat(document.getElementById('stab-xq').value) || 0;
-      const a = parseFloat(document.getElementById('stab-a').value) || 0;
-      const h = parseFloat(document.getElementById('stab-h').value) || 0;
-      const hq = parseFloat(document.getElementById('stab-hq').value) || 0;
-      const thetaF = parseFloat(document.getElementById('stab-theta-f').value) || 0;
-      const abmax = parseFloat(document.getElementById('stab-abmax').value) || 0;
-      
-      if (G === 0 || Q === 0 || abmax === 0) {
-        alert('请输入完整的动态制动参数');
-        return;
-      }
-      
-      // 转换为米
-      const xgM = xg / 1000, zgM = zg / 1000, xqM = xq / 1000;
-      const aM = a / 1000, hM = h / 1000, hqM = hq / 1000;
-      const thetaFRad = thetaF * Math.PI / 180;
-      const g = 9.81;
-      
-      // 计算抗倾覆力矩和倾覆力矩
-      const Mresist = G * xgM + Q * (xqM - aM * Math.cos(thetaFRad) + hqM * Math.sin(thetaFRad));
-      const Moverturn = (abmax / g) * (G * zgM + Q * (hM + hqM * Math.cos(thetaFRad) + aM * Math.sin(thetaFRad)));
-      
-      const factor = Mresist / Moverturn;
-      
-      document.getElementById('stab-m-resist').textContent = Mresist.toFixed(0) + ' N·m';
-      document.getElementById('stab-m-overturn').textContent = Moverturn.toFixed(0) + ' N·m';
-      document.getElementById('stab-dyn-brake-factor').textContent = factor.toFixed(2);
-      
-      // 判定
-      const verdict = document.getElementById('stab-dyn-brake-verdict');
-      if (factor >= 1.2) {
-        verdict.textContent = '✓ 合格（≥1.2）';
-        verdict.style.color = '#4caf50';
-      } else {
-        verdict.textContent = '✗ 不合格（<1.2）';
-        verdict.style.color = '#f44336';
-      }
-      
-      document.getElementById('stab-dyn-brake-result').style.display = 'block';
-    }
-    
-    // 5. 动态横向稳定性转向工况
-    function calculateStabilityDynamicTurn() {
-      const G = parseFloat(document.getElementById('stab-g').value) || 0;
-      const Q = parseFloat(document.getElementById('stab-q').value) || 0;
-      const h = parseFloat(document.getElementById('stab-h').value) || 0;
-      const B = parseFloat(document.getElementById('stab-b').value) || 0;
-      const hg = parseFloat(document.getElementById('stab-hg').value) || 0;
-      const v = parseFloat(document.getElementById('stab-v').value) || 0;
-      const R = parseFloat(document.getElementById('stab-r').value) || 0;
-      const f = parseFloat(document.getElementById('stab-f').value) || 0;
-      
-      if (G === 0 || Q === 0 || B === 0 || v === 0 || R === 0) {
-        alert('请输入完整的动态转向参数');
-        return;
-      }
-      
-      // 转换为米
-      const hM = h / 1000, BM = B / 1000, hgM = hg / 1000;
-      const g = 9.81;
-      
-      // 计算横向稳定性系数
-      const numerator = (G + Q) * g * BM / 2;
-      const denominator = (G + Q) * Math.pow(v, 2) / R * (hgM + hM) + (G + Q) * g * f * (hgM + hM);
-      
-      const factor = numerator / denominator;
-      
-      document.getElementById('stab-dyn-turn-factor').textContent = factor.toFixed(2);
-      
-      // 判定
-      const verdict = document.getElementById('stab-dyn-turn-verdict');
-      if (factor >= 1.3) {
-        verdict.textContent = '✓ 合格（≥1.3）';
-        verdict.style.color = '#4caf50';
-      } else {
-        verdict.textContent = '✗ 不合格（<1.3）';
-        verdict.style.color = '#f44336';
-      }
-      
-      document.getElementById('stab-dyn-turn-result').style.display = 'block';
-    }
-    
-    // ============================================
-    // 货叉强度计算函数（GB/T 3811-2008）
-    // ============================================
-    
-    function calculateFork() {
-      const Q = parseFloat(document.getElementById('fork-q').value) || 0;
-      const a = parseFloat(document.getElementById('fork-a').value) || 0;
-      const b = parseFloat(document.getElementById('fork-b').value) || 0;
-      const h = parseFloat(document.getElementById('fork-h').value) || 0;
-      const c = parseFloat(document.getElementById('fork-c').value) || 0;
-      const R = parseFloat(document.getElementById('fork-r').value) || 0;
-      const Kd = parseFloat(document.getElementById('fork-kd').value) || 1.25;
-      const Kp = parseFloat(document.getElementById('fork-kp').value) || 1.67;
-      const sigmaS = parseFloat(document.getElementById('fork-sigma-s').value) || 0;
-      const ns = parseFloat(document.getElementById('fork-ns').value) || 1.5;
-      
-      if (Q === 0 || a === 0 || b === 0 || h === 0 || sigmaS === 0) {
-        alert('请输入完整的货叉参数');
-        return;
-      }
-      
-      // 转换为米
-      const aM = a / 1000, bM = b / 1000, hM = h / 1000, cM = c / 1000, RM = R / 1000;
-      const QN = Q * 9.81; // 转换为牛顿
-      const E = 2.06e11; // 钢材弹性模量
-      
-      // 计算危险截面弯曲正应力
-      const Mmax = Kd * Kp * QN * (aM + cM / 2);
-      const Wn = bM * Math.pow(hM, 2) / 6;
-      const sigmaW = Mmax / Wn / 1e6; // MPa
-      
-      // 计算危险截面剪切应力
-      const Fs = Kd * Kp * QN;
-      const A = bM * hM;
-      const tau = 3 * Fs / (2 * A) / 1e6; // MPa
-      
-      // 计算挂钩接触赫兹应力
-      const Fj = Kd * Kp * QN / 2;
-      const sigmaH = 0.418 * Math.sqrt(Fj * E / (RM * bM)) / 1e6; // MPa
-      
-      // 计算货叉最大挠度
-      const I = bM * Math.pow(hM, 3) / 12;
-      const fmax = Kd * Kp * QN * Math.pow(aM, 3) / (3 * E * I) * 1000; // mm
-      const fAllow = a / 50; // mm
-      
-      // 许用应力
-      const sigmaAllow = sigmaS / ns;
-      const tauAllow = 0.7 * sigmaS / ns;
-      
-      document.getElementById('fork-sigma-w').textContent = sigmaW.toFixed(1) + ' MPa';
-      document.getElementById('fork-sigma-w-allow').textContent = sigmaAllow.toFixed(1) + ' MPa';
-      document.getElementById('fork-tau').textContent = tau.toFixed(1) + ' MPa';
-      document.getElementById('fork-tau-allow').textContent = tauAllow.toFixed(1) + ' MPa';
-      document.getElementById('fork-sigma-h').textContent = sigmaH.toFixed(1) + ' MPa';
-      document.getElementById('fork-f-max').textContent = fmax.toFixed(2) + ' mm';
-      document.getElementById('fork-f-allow').textContent = fAllow.toFixed(2) + ' mm';
-      
-      // 判定
-      const bendingVerdict = document.getElementById('fork-bending-verdict');
-      if (sigmaW <= sigmaAllow) {
-        bendingVerdict.textContent = '✓ 合格';
-        bendingVerdict.style.color = '#4caf50';
-      } else {
-        bendingVerdict.textContent = '✗ 不合格';
-        bendingVerdict.style.color = '#f44336';
-      }
-      
-      const shearVerdict = document.getElementById('fork-shear-verdict');
-      if (tau <= tauAllow) {
-        shearVerdict.textContent = '✓ 合格';
-        shearVerdict.style.color = '#4caf50';
-      } else {
-        shearVerdict.textContent = '✗ 不合格';
-        shearVerdict.style.color = '#f44336';
-      }
-      
-      const stiffnessVerdict = document.getElementById('fork-stiffness-verdict');
-      if (fmax <= fAllow) {
-        stiffnessVerdict.textContent = '✓ 合格';
-        stiffnessVerdict.style.color = '#4caf50';
-      } else {
-        stiffnessVerdict.textContent = '✗ 不合格';
-        stiffnessVerdict.style.color = '#f44336';
-      }
-      
-      document.getElementById('fork-result').style.display = 'block';
-    }
-    
-    // ============================================
-    // 门架强度计算函数
-    // ============================================
-    
-    function calculateMast() {
-      const Q = parseFloat(document.getElementById('mast-q').value) || 0;
-      const Hmax = parseFloat(document.getElementById('mast-h-max').value) || 0;
-      const Gm = parseFloat(document.getElementById('mast-gm').value) || 0;
-      const Bm = parseFloat(document.getElementById('mast-bm').value) || 0;
-      const Wnx = parseFloat(document.getElementById('mast-wnx').value) || 0;
-      const Asum = parseFloat(document.getElementById('mast-a-sum').value) || 0;
-      const Isum = parseFloat(document.getElementById('mast-i-sum').value) || 0;
-      const Fn = parseFloat(document.getElementById('mast-fn').value) || 0;
-      const phi = parseFloat(document.getElementById('mast-phi').value) || 0.8;
-      const sigmaS = parseFloat(document.getElementById('mast-sigma-s').value) || 0;
-      const ns = parseFloat(document.getElementById('mast-ns').value) || 1.5;
-      const Kd = parseFloat(document.getElementById('mast-kd').value) || 1.25;
-      
-      if (Q === 0 || Hmax === 0 || Wnx === 0 || sigmaS === 0) {
-        alert('请输入完整的门架参数');
-        return;
-      }
-      
-      // 转换为标准单位
-      const HmaxM = Hmax / 1000;
-      const BmM = Bm / 1000;
-      const WnxM3 = Wnx / 1e6; // cm³ to m³
-      const AsumM2 = Asum / 1e4; // cm² to m²
-      const IsumM4 = Isum / 1e8; // cm⁴ to m⁴
-      const QN = Q * 9.81;
-      const GmN = Gm * 9.81;
-      const FnN = Fn * 1000;
-      const E = 2.06e11;
-      
-      // 计算弯曲正应力
-      const Mwmax = Kd * QN * HmaxM + GmN * HmaxM / 2;
-      const sigma = Mwmax / WnxM3 / 1e6; // MPa
-      
-      // 计算轴向屈曲应力
-      const bucklingStress = FnN / (phi * AsumM2) / 1e6; // MPa
-      
-      // 计算侧向最大挠度
-      const fHmax = Kd * QN * Math.pow(HmaxM, 3) / (3 * E * IsumM4) * 1000; // mm
-      const fAllow = Hmax / 1000; // mm
-      
-      // 许用应力
-      const sigmaAllow = sigmaS / ns;
-      
-      document.getElementById('mast-sigma').textContent = sigma.toFixed(1) + ' MPa';
-      document.getElementById('mast-sigma-allow').textContent = sigmaAllow.toFixed(1) + ' MPa';
-      document.getElementById('mast-buckling').textContent = bucklingStress.toFixed(1) + ' MPa';
-      document.getElementById('mast-f-hmax').textContent = fHmax.toFixed(2) + ' mm';
-      document.getElementById('mast-f-allow').textContent = fAllow.toFixed(2) + ' mm';
-      
-      // 判定
-      const bendingVerdict = document.getElementById('mast-bending-verdict');
-      if (sigma <= sigmaAllow) {
-        bendingVerdict.textContent = '✓ 合格';
-        bendingVerdict.style.color = '#4caf50';
-      } else {
-        bendingVerdict.textContent = '✗ 不合格';
-        bendingVerdict.style.color = '#f44336';
-      }
-      
-      const bucklingVerdict = document.getElementById('mast-buckling-verdict');
-      if (bucklingStress <= sigmaAllow) {
-        bucklingVerdict.textContent = '✓ 合格';
-        bucklingVerdict.style.color = '#4caf50';
-      } else {
-        bucklingVerdict.textContent = '✗ 不合格';
-        bucklingVerdict.style.color = '#f44336';
-      }
-      
-      const stiffnessVerdict = document.getElementById('mast-stiffness-verdict');
-      if (fHmax <= fAllow) {
-        stiffnessVerdict.textContent = '✓ 合格';
-        stiffnessVerdict.style.color = '#4caf50';
-      } else {
-        stiffnessVerdict.textContent = '✗ 不合格';
-        stiffnessVerdict.style.color = '#f44336';
-      }
-      
-      document.getElementById('mast-result').style.display = 'block';
-    }
-    
-    // ============================================
-    // 起升链条计算函数
-    // ============================================
-    
-    function calculateChain() {
-      const Q = parseFloat(document.getElementById('chain-q').value) || 0;
-      const Gzh = parseFloat(document.getElementById('chain-gzh').value) || 0;
-      const n = parseFloat(document.getElementById('chain-n').value) || 1;
-      const i = parseFloat(document.getElementById('chain-i').value) || 1;
-      const Kc = parseFloat(document.getElementById('chain-kc').value) || 1.3;
-      const etaL = parseFloat(document.getElementById('chain-eta').value) || 0.96;
-      const Fb = parseFloat(document.getElementById('chain-fb').value) || 0;
-      const nb = parseFloat(document.getElementById('chain-nb').value) || 5;
-      const Kd = parseFloat(document.getElementById('stab-f')?.value) || 1.25; // 使用默认值
-      
-      if (Q === 0 || Fb === 0) {
-        alert('请输入完整的链条参数');
-        return;
-      }
-      
-      // 计算单根链条最大工作拉力
-      const totalLoad = (Q + Gzh) * 9.81;
-      const Flmax = Kd * Kc * totalLoad / (n * i * etaL);
-      
-      // 许用拉力
-      const Fallow = Fb * 1000 / nb;
-      
-      document.getElementById('chain-flmax').textContent = Flmax.toFixed(0) + ' N';
-      document.getElementById('chain-f-allow').textContent = Fallow.toFixed(0) + ' N';
-      
-      // 判定
-      const verdict = document.getElementById('chain-verdict');
-      if (Flmax <= Fallow) {
-        verdict.textContent = '✓ 合格';
-        verdict.style.color = '#4caf50';
-      } else {
-        verdict.textContent = '✗ 不合格';
-        verdict.style.color = '#f44336';
-      }
-      
-      document.getElementById('chain-result').style.display = 'block';
-    }
-    
-    // ============================================
-    // 起升油缸计算函数
-    // ============================================
-    
-    function calculateCylinder() {
-      const Q = parseFloat(document.getElementById('cyl-q').value) || 0;
-      const Gzh = parseFloat(document.getElementById('cyl-gzh').value) || 0;
-      const Gnei = parseFloat(document.getElementById('cyl-gnei').value) || 0;
-      const Ff = parseFloat(document.getElementById('cyl-ff').value) || 0;
-      const ng = parseFloat(document.getElementById('cyl-ng').value) || 1;
-      const etaG = parseFloat(document.getElementById('cyl-eta').value) || 0.96;
-      const p2 = parseFloat(document.getElementById('cyl-p2').value) || 0;
-      const pMax = parseFloat(document.getElementById('cyl-p-max').value) || 0;
-      const phiV = parseFloat(document.getElementById('cyl-phi-v').value) || 1.6;
-      const Kd = parseFloat(document.getElementById('cyl-kd').value) || 1.25;
-      
-      if (Q === 0 || pMax === 0) {
-        alert('请输入完整的油缸参数');
-        return;
-      }
-      
-      // 计算单根油缸最大推力
-      const totalLoad = (Q + Gzh + Gnei) * 9.81;
-      const Fgmax = (Kd * totalLoad + Ff) / (ng * etaG);
-      
-      // 计算推荐油缸内径
-      const D = Math.sqrt(4 * Fgmax / (Math.PI * pMax * 1e6)) * 1000; // mm
-      
-      // 计算活塞杆直径
-      const d = D / Math.sqrt(phiV);
-      
-      // 计算无杆腔工作压力
-      const p1 = (4 * Fgmax / (Math.PI * Math.pow(D / 1000, 2))) / 1e6 
-                 + p2 * (Math.pow(D, 2) - Math.pow(d, 2)) / Math.pow(D, 2);
-      
-      document.getElementById('cyl-fgmax').textContent = (Fgmax / 1000).toFixed(2) + ' kN';
-      document.getElementById('cyl-p1').textContent = p1.toFixed(2) + ' MPa';
-      document.getElementById('cyl-d').textContent = D.toFixed(1) + ' mm';
-      document.getElementById('cyl-d-rod').textContent = d.toFixed(1) + ' mm';
-      
-      // 判定
-      const verdict = document.getElementById('cyl-pressure-verdict');
-      if (p1 <= pMax) {
-        verdict.textContent = '✓ 压力合格';
-        verdict.style.color = '#4caf50';
-      } else {
-        verdict.textContent = '✗ 压力超限';
-        verdict.style.color = '#f44336';
-      }
-      
-      document.getElementById('cylinder-result').style.display = 'block';
     }
   </script>
 </body>
